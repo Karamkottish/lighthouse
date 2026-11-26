@@ -1,0 +1,29 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <!-- Level 2 "Night Watch" UI. Shares the card/button look from Clearance.uss; night-specific bits in NightWatch.uss. -->
+    <Style src="Clearance.uss" />
+    <Style src="NightWatch.uss" />
+    <ui:VisualElement name="root" class="root" picking-mode="Ignore">
+        <ui:VisualElement name="markers" class="layer" picking-mode="Ignore" />
+
+        <ui:VisualElement class="hud" picking-mode="Ignore">
+            <ui:Label name="night-label" class="pill" text="LEVEL 2 · NIGHT 1" />
+            <ui:Label name="hull-label" class="pill pill--hull" text="Hulls 3 / 3" />
+            <ui:Label name="saved-label" class="pill" text="Saved 0 / 4" />
+            <ui:Label name="money-label" class="pill pill--money" text="$0" />
+            <ui:Button name="shop-button" class="pill pill--button" text="UPGRADE SHOP" />
+            <ui:Button name="switch-button" class="pill pill--ghost" text="LEVELS" />
+        </ui:VisualElement>
+
+        <ui:Label name="hint" class="hint" text="Ships only see what your beam lights. Keep each ship and the rocks ahead of it in the light. Mouse = aim, scroll = narrow (far) / wide (near)." />
+        <ui:Label name="toast" class="card toast hidden" text="" />
+
+        <ui:VisualElement name="summary" class="card summary hidden">
+            <ui:Label name="summary-title" class="ship-name" text="NIGHT COMPLETE" />
+            <ui:Label name="summary-body" class="summary-body" text="" />
+            <ui:Button name="summary-shop-button" class="btn btn--shop" text="Visit the upgrade shop" />
+            <ui:Button name="summary-button" class="btn btn--approve" text="Next night" />
+            <ui:Button name="summary-switch-button" class="btn btn--quiet" text="Back to level select" />
+            <ui:Button name="quit-button" class="btn btn--quiet" text="Save &amp; quit to desktop" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

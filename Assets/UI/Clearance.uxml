@@ -1,0 +1,107 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <!-- Level 1 "Harbor Clearance" UI. Think of this file as HTML, Clearance.uss as CSS,
+         and ClearanceUI.cs as the JavaScript that fills it in and handles clicks. -->
+    <Style src="Clearance.uss" />
+    <ui:VisualElement name="root" class="root" picking-mode="Ignore">
+
+        <!-- Floating "!" markers above ships (positioned every frame from 3D → screen). -->
+        <ui:VisualElement name="markers" class="layer" picking-mode="Ignore" />
+
+        <!-- Top bar -->
+        <ui:VisualElement class="hud" picking-mode="Ignore">
+            <ui:Label name="shift-label" class="pill" text="LEVEL 1 · SHIFT 1" />
+            <ui:Label name="money-label" class="pill pill--money" text="$0" />
+            <ui:Label name="progress-label" class="pill" text="0 / 6 ships" />
+            <ui:Button name="shop-button" class="pill pill--button" text="UPGRADE SHOP" />
+            <ui:Button name="switch-button" class="pill pill--ghost-l1" text="LEVELS" />
+        </ui:VisualElement>
+
+        <!-- Left: the rules for today -->
+        <ui:VisualElement name="bulletin" class="card bulletin">
+            <ui:Label class="card-title" text="HARBOR BULLETIN" />
+            <ui:Label name="date-label" class="date" text="Today: 14 Mar 2031" />
+            <ui:Label name="briefing-label" class="briefing" text="" />
+            <ui:Label class="section-title" text="RULES IN FORCE" />
+            <ui:VisualElement name="rules-list" class="rules" />
+            <ui:Label name="guide-title" class="section-title" text="CARGO GUIDE (what each type may carry)" />
+            <ui:VisualElement name="cargo-guide" class="rules" />
+        </ui:VisualElement>
+
+        <!-- Right: the selected ship's papers -->
+        <ui:VisualElement name="dossier" class="card dossier hidden">
+            <ui:VisualElement class="dossier-header">
+                <ui:Label name="type-badge" class="badge" text="COMMERCIAL" />
+                <ui:Label name="type-label" class="muted type-label" text="Container ship" />
+                <ui:Button name="close-button" class="close" text="×" />
+            </ui:VisualElement>
+            <ui:Label name="ship-name" class="ship-name" text="MV Northern Star" />
+            <ui:Label name="ship-flag" class="muted" text="Flag: Valdoria" />
+            <ui:VisualElement class="patience-track">
+                <ui:VisualElement name="patience-fill" class="patience-fill" />
+            </ui:VisualElement>
+
+            <ui:ScrollView name="dossier-scroll" class="dossier-scroll">
+                <ui:VisualElement class="captain-row">
+                    <ui:VisualElement name="portrait" class="portrait" />
+                    <ui:VisualElement class="captain-info">
+                        <ui:Label class="section-title" text="CAPTAIN" />
+                        <ui:Label name="captain-name" class="captain-name" text="" />
+                        <ui:Label name="captain-meta" class="muted" text="" />
+                        <ui:Label name="license-number" class="field" text="" />
+                        <ui:Label name="license-expiry" class="field" text="" />
+                        <ui:Label name="records-label" class="field records hidden" text="" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:Label class="section-title" text="REQUEST" />
+                <ui:Label name="request-label" class="request" text="" />
+
+                <ui:Label class="section-title" text="CREW" />
+                <ui:Label name="crew-label" class="field field--big" text="" />
+
+                <ui:Label class="section-title" text="REGISTRY CERTIFICATE" />
+                <ui:VisualElement class="certificate">
+                    <ui:Label name="registry-name" class="field" text="" />
+                    <ui:Label name="registry-number" class="field" text="" />
+                    <ui:Label name="registry-capacity" class="field" text="" />
+                </ui:VisualElement>
+
+                <ui:Label class="section-title" text="CARGO MANIFEST" />
+                <ui:VisualElement name="manifest" class="manifest" />
+            </ui:ScrollView>
+
+            <ui:VisualElement class="buttons">
+                <ui:Button name="deny-button" class="btn btn--deny" text="DENY  [N]" />
+                <ui:Button name="approve-button" class="btn btn--approve" text="APPROVE  [Y]" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:Label name="toast" class="card toast hidden" text="" />
+        <ui:Label name="hint" class="hint" text="Ships stop at the yellow inspection buoys. Click a ship with a ! marker to read its papers." />
+
+        <!-- End of shift -->
+        <ui:VisualElement name="summary" class="card summary hidden">
+            <ui:Label name="summary-title" class="ship-name" text="SHIFT COMPLETE" />
+            <ui:Label name="summary-body" class="summary-body" text="" />
+            <ui:Button name="summary-shop-button" class="btn btn--shop" text="Visit the upgrade shop" />
+            <ui:Button name="summary-button" class="btn btn--approve" text="Start next shift" />
+            <ui:Button name="quit-button" class="btn btn--quiet" text="Save &amp; quit to desktop" />
+        </ui:VisualElement>
+
+        <!-- Upgrade shop (pauses the game while open) -->
+        <ui:VisualElement name="shop" class="shop-backdrop hidden">
+            <ui:VisualElement class="card shop">
+                <ui:VisualElement class="shop-header">
+                    <ui:Label class="card-title shop-title" text="HARBOR MASTER'S UPGRADE SHOP" />
+                    <ui:Label name="shop-money" class="shop-money" text="$0" />
+                    <ui:Button name="shop-close" class="close" text="×" />
+                </ui:VisualElement>
+                <ui:Label class="muted" text="Spend your clearance earnings to improve the base. Upgrades are built in the harbor right away. The game is paused while you shop." />
+                <ui:ScrollView name="shop-scroll" class="shop-scroll">
+                    <ui:VisualElement name="shop-list" class="shop-list" />
+                </ui:ScrollView>
+                <ui:Button name="shop-done" class="btn btn--approve" text="Back to work" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

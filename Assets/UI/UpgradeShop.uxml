@@ -1,0 +1,18 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <!-- The Upgrade Shop window as a reusable "partial": UpgradeShopUI clones it into any page that lacks one. -->
+    <Style src="Clearance.uss" />
+    <ui:VisualElement name="shop" class="shop-backdrop hidden">
+        <ui:VisualElement class="card shop">
+            <ui:VisualElement class="shop-header">
+                <ui:Label class="card-title shop-title" text="HARBOR MASTER'S UPGRADE SHOP" />
+                <ui:Label name="shop-money" class="shop-money" text="$0" />
+                <ui:Button name="shop-close" class="close" text="×" />
+            </ui:VisualElement>
+            <ui:Label class="muted" text="Spend your earnings from both levels to improve the base. Upgrades are built in the harbor right away. The game is paused while you shop." />
+            <ui:ScrollView name="shop-scroll" class="shop-scroll">
+                <ui:VisualElement name="shop-list" class="shop-list" />
+            </ui:ScrollView>
+            <ui:Button name="shop-done" class="btn btn--approve" text="Back to work" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

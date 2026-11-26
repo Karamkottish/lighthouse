@@ -1,0 +1,26 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <!-- Title + level select, shown on top of the live bay. LevelManager.cs wires the buttons. -->
+    <Style src="Clearance.uss" />
+    <Style src="NightWatch.uss" />
+    <ui:VisualElement name="select" class="select-backdrop">
+        <ui:Label class="select-title" text="LIGHTHOUSE" />
+        <ui:Label class="select-subtitle" text="KEEPER OF THE BAY" />
+        <ui:VisualElement class="select-row">
+            <ui:VisualElement class="card level-card">
+                <ui:Label class="level-kicker" text="DAY SHIFT · LEVEL 1" />
+                <ui:Label class="level-name" text="Harbor Clearance" />
+                <ui:Label class="level-desc" text="Inspect incoming ships: cargo, captain, crew, registry. Approve or deny against today's bulletin and earn port fees." />
+                <ui:Label name="level1-progress" class="level-progress" text="Shift 1 of 3" />
+                <ui:Button name="play-level1" class="btn btn--approve" text="Start the day" />
+            </ui:VisualElement>
+            <ui:VisualElement class="card level-card level-card--night">
+                <ui:Label class="level-kicker" text="NIGHT SHIFT · LEVEL 2" />
+                <ui:Label class="level-name" text="Night Watch" />
+                <ui:Label class="level-desc" text="Captains only see what your beam lights. Guide them past the rocks into the harbor before they panic." />
+                <ui:Label name="level2-progress" class="level-progress" text="Night 1" />
+                <ui:Button name="play-level2" class="btn btn--shop" text="Light the lamp" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="select-money" class="select-money" text="Savings: $0" />
+    </ui:VisualElement>
+</ui:UXML>

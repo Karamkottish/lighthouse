@@ -1,0 +1,38 @@
+/* Level 2 and level-select additions (the base card/pill/button look is in Clearance.uss). */
+
+.pill--hull { color: rgb(255, 227, 163); }
+.pill--hull-low { color: rgb(255, 90, 54); }
+.pill--ghost {
+    border-width: 1px; border-color: rgba(232, 238, 247, 0.4);
+    background-color: rgba(14, 22, 36, 0.6); color: rgb(232, 238, 247);
+}
+.pill--ghost:hover { background-color: rgba(14, 22, 36, 0.9); }
+
+/* Panic marker above each ship: colour = panic (set from code), white ring = in your light. */
+.panic-marker {
+    position: absolute; width: 26px; height: 26px;
+    translate: -50% -100%;
+    border-radius: 13px; border-width: 2px; border-color: rgba(255, 255, 255, 0.25);
+    background-color: rgb(127, 227, 255);
+    color: rgb(14, 22, 36); font-size: 13px; -unity-font-style: bold; -unity-text-align: middle-center;
+    transition-duration: 0.15s;
+}
+.panic-marker--lit { border-color: rgb(255, 227, 163); border-width: 3px; }
+.panic-marker--frozen { color: rgb(255, 255, 255); }
+
+/* ---- level select ---- */
+.select-backdrop {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    background-color: rgba(4, 8, 14, 0.55);
+    align-items: center; justify-content: center;
+}
+.select-title { font-size: 64px; -unity-font-style: bold; letter-spacing: 18px; color: rgb(255, 227, 163); }
+.select-subtitle { font-size: 18px; color: rgb(190, 202, 218); margin-bottom: 28px; letter-spacing: 3px; }
+.select-row { flex-direction: row; }
+.level-card { width: 420px; margin: 0 14px; padding: 20px; }
+.level-card--night { border-top-color: rgb(127, 227, 255); }
+.level-kicker { font-size: 13px; letter-spacing: 3px; -unity-font-style: bold; color: rgb(143, 160, 184); }
+.level-name { font-size: 28px; -unity-font-style: bold; margin: 6px 0; }
+.level-desc { font-size: 15px; white-space: normal; color: rgb(190, 202, 218); margin-bottom: 10px; }
+.level-progress { font-size: 15px; color: rgb(255, 227, 163); margin-bottom: 14px; }
+.select-money { font-size: 22px; -unity-font-style: bold; color: rgb(255, 200, 97); margin-top: 24px; }

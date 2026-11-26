@@ -1,0 +1,208 @@
+/* Level 1 UI, "keeper's logbook" style (docs/visual-style-guide.md, section 6).
+   USS is a subset of CSS: flexbox layout, px or %, classes, :hover, transitions. */
+
+.root { flex-grow: 1; }
+.layer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.hidden { display: none; }
+
+/* ---- shared card look: dark glass, thin border, brass top rule ---- */
+.card {
+    background-color: rgba(14, 22, 36, 0.93);
+    border-width: 1px;
+    border-color: rgb(38, 54, 79);
+    border-top-width: 3px;
+    border-top-color: rgb(255, 200, 97);
+    border-radius: 10px;
+    padding: 16px;
+    color: rgb(232, 238, 247);
+}
+.card-title { font-size: 22px; -unity-font-style: bold; letter-spacing: 3px; color: rgb(255, 200, 97); }
+.section-title {
+    margin-top: 14px; margin-bottom: 4px;
+    font-size: 13px; -unity-font-style: bold; letter-spacing: 2px;
+    color: rgb(143, 160, 184);
+}
+.muted { color: rgb(143, 160, 184); font-size: 15px; }
+.field { font-size: 17px; white-space: normal; margin-bottom: 2px; }
+.field--big { font-size: 20px; -unity-font-style: bold; }
+
+/* ---- top bar ---- */
+.hud { position: absolute; top: 14px; left: 0; right: 0; flex-direction: row; justify-content: center; }
+.pill {
+    background-color: rgba(14, 22, 36, 0.88);
+    border-radius: 18px;
+    padding: 6px 18px;
+    margin: 0 6px;
+    color: rgb(232, 238, 247);
+    font-size: 19px;
+    -unity-font-style: bold;
+}
+.pill--money { color: rgb(255, 200, 97); }
+
+/* ---- bulletin (left) ---- */
+.bulletin { position: absolute; left: 16px; top: 70px; width: 390px; max-height: 88%; }
+.date { font-size: 18px; -unity-font-style: bold; margin-top: 6px; }
+.briefing { font-size: 15px; white-space: normal; color: rgb(255, 227, 163); margin-top: 6px; -unity-font-style: italic; }
+.rules { flex-direction: column; }
+.rule { font-size: 15px; white-space: normal; margin-bottom: 4px; padding-left: 10px; border-left-width: 3px; border-left-color: rgb(61, 255, 154); }
+.rule--notice { border-left-color: rgb(255, 90, 54); color: rgb(255, 210, 190); -unity-font-style: bold; }
+.guide-row { font-size: 13px; white-space: normal; color: rgb(190, 202, 218); margin-bottom: 3px; }
+
+/* ---- dossier (right) ---- */
+.dossier { position: absolute; right: 16px; top: 70px; bottom: 16px; width: 560px; }
+.dossier-header { flex-direction: row; align-items: center; }
+.badge {
+    background-color: rgb(255, 200, 97);
+    color: rgb(14, 22, 36);
+    font-size: 13px; -unity-font-style: bold; letter-spacing: 2px;
+    padding: 3px 10px; border-radius: 6px;
+}
+.type-label { margin-left: 10px; flex-grow: 1; }
+.close {
+    width: 34px; height: 34px; font-size: 22px;
+    background-color: rgba(255, 255, 255, 0.06); color: rgb(232, 238, 247);
+    border-width: 0; border-radius: 17px;
+}
+.close:hover { background-color: rgba(255, 255, 255, 0.16); }
+.ship-name { font-size: 30px; -unity-font-style: bold; margin-top: 8px; white-space: normal; }
+.patience-track { height: 6px; margin-top: 10px; background-color: rgba(255, 255, 255, 0.08); border-radius: 3px; }
+.patience-fill { height: 6px; width: 100%; background-color: rgb(61, 255, 154); border-radius: 3px; }
+.patience-fill--low { background-color: rgb(255, 90, 54); }
+.dossier-scroll { flex-grow: 1; margin-top: 8px; }
+
+.captain-row { flex-direction: row; align-items: center; margin-top: 8px; }
+.portrait {
+    width: 128px; height: 128px; flex-shrink: 0;
+    border-radius: 64px; border-width: 3px; border-color: rgb(255, 200, 97);
+    background-color: rgb(38, 54, 79);
+}
+.captain-info { margin-left: 16px; flex-grow: 1; }
+.captain-name { font-size: 22px; -unity-font-style: bold; }
+
+.request {
+    font-size: 19px; -unity-font-style: bold; white-space: normal;
+    padding: 8px 12px; border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+.certificate {
+    padding: 10px 12px; border-radius: 6px;
+    border-width: 1px; border-color: rgb(80, 96, 124);
+    background-color: rgba(255, 255, 255, 0.03);
+}
+.manifest { flex-direction: column; }
+.manifest-row {
+    flex-direction: row; justify-content: space-between;
+    padding: 6px 4px; border-bottom-width: 1px; border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+.manifest-item { font-size: 16px; }
+.manifest-qty { font-size: 16px; color: rgb(190, 202, 218); }
+
+.buttons { flex-direction: row; margin-top: 12px; }
+.btn {
+    height: 56px; flex-grow: 1; margin: 0 6px;
+    font-size: 21px; -unity-font-style: bold; letter-spacing: 2px;
+    border-width: 0; border-radius: 8px; color: rgb(255, 255, 255);
+    transition-duration: 0.12s;
+}
+.btn--approve { background-color: rgb(39, 166, 99); }
+.btn--approve:hover { background-color: rgb(52, 196, 120); scale: 1.03 1.03; }
+.btn--deny { background-color: rgb(196, 58, 58); }
+.btn--deny:hover { background-color: rgb(224, 74, 74); scale: 1.03 1.03; }
+
+/* ---- floating ship markers ---- */
+.marker {
+    position: absolute; width: 40px; height: 40px;
+    translate: -50% -100%;
+    border-radius: 20px; border-width: 3px; border-color: rgb(255, 255, 255);
+    background-color: rgb(255, 200, 97);
+    color: rgb(14, 22, 36); font-size: 24px; -unity-font-style: bold; -unity-text-align: middle-center;
+    transition-duration: 0.15s;
+}
+.marker:hover { scale: 1.15 1.15; }
+.marker--approaching { background-color: rgba(232, 238, 247, 0.55); border-color: rgba(255, 255, 255, 0.5); color: rgba(14, 22, 36, 0.7); }
+.marker--selected { border-color: rgb(61, 255, 154); scale: 1.2 1.2; }
+.marker--impatient { background-color: rgb(255, 90, 54); color: rgb(255, 255, 255); }
+
+/* ---- feedback ---- */
+.toast {
+    position: absolute; bottom: 28px; left: 28%; right: 28%;
+    font-size: 19px; white-space: normal; -unity-text-align: middle-center;
+}
+.toast--good { border-top-color: rgb(61, 255, 154); }
+.toast--bad { border-top-color: rgb(255, 90, 54); }
+.hint {
+    position: absolute; left: 16px; bottom: 16px; max-width: 390px;
+    font-size: 14px; color: rgba(232, 238, 247, 0.85); white-space: normal;
+    background-color: rgba(14, 22, 36, 0.6); padding: 6px 10px; border-radius: 6px;
+}
+
+/* ---- end of shift ---- */
+.summary { position: absolute; left: 32%; right: 32%; top: 18%; align-items: stretch; }
+.summary-body { font-size: 19px; white-space: normal; margin: 14px 0 18px 0; -unity-text-align: middle-center; }
+.summary .btn { flex-grow: 0; margin: 4px 0; }
+.btn--shop { background-color: rgb(196, 146, 52); }
+.btn--shop:hover { background-color: rgb(222, 170, 70); scale: 1.03 1.03; }
+.btn--quiet { background-color: rgba(255, 255, 255, 0.08); height: 40px; font-size: 15px; }
+.btn--quiet:hover { background-color: rgba(255, 255, 255, 0.16); }
+
+/* ---- HUD shop button ---- */
+.pill--button {
+    border-width: 0;
+    background-color: rgb(255, 200, 97);
+    color: rgb(14, 22, 36);
+    transition-duration: 0.12s;
+}
+.pill--button:hover { background-color: rgb(255, 216, 140); scale: 1.05 1.05; }
+.pill--ghost-l1 {
+    border-width: 1px; border-color: rgba(232, 238, 247, 0.4);
+    background-color: rgba(14, 22, 36, 0.6); color: rgb(232, 238, 247);
+}
+.pill--ghost-l1:hover { background-color: rgba(14, 22, 36, 0.9); }
+
+/* ---- records terminal line in the dossier ---- */
+.records { color: rgb(127, 227, 255); -unity-font-style: bold; }
+.records--bad { color: rgb(255, 90, 54); }
+
+/* ---- upgrade shop ---- */
+.shop-backdrop {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    background-color: rgba(4, 8, 14, 0.6);
+    align-items: center; justify-content: center;
+}
+.shop { width: 1040px; max-height: 88%; }
+.shop-header { flex-direction: row; align-items: center; margin-bottom: 6px; }
+.shop-title { flex-grow: 1; }
+.shop-money { font-size: 26px; -unity-font-style: bold; color: rgb(255, 200, 97); margin-right: 14px; }
+.shop-scroll { flex-grow: 1; margin: 12px 0; }
+.shop-list { flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
+.upgrade-card {
+    width: 49%; margin-bottom: 12px; padding: 12px;
+    flex-direction: row; align-items: center;
+    border-radius: 8px; border-width: 1px; border-color: rgb(38, 54, 79);
+    background-color: rgba(255, 255, 255, 0.04);
+}
+.upgrade-card--maxed { border-color: rgb(255, 200, 97); }
+.upgrade-icon {
+    width: 56px; height: 56px; flex-shrink: 0; border-radius: 28px;
+    font-size: 24px; -unity-font-style: bold; -unity-text-align: middle-center; color: rgb(14, 22, 36);
+}
+.icon--harbor { background-color: rgb(61, 255, 154); }
+.icon--office { background-color: rgb(127, 227, 255); }
+.icon--lighthouse { background-color: rgb(255, 200, 97); }
+.upgrade-body { flex-grow: 1; flex-shrink: 1; margin: 0 12px; }
+.upgrade-category { font-size: 11px; letter-spacing: 2px; color: rgb(143, 160, 184); -unity-font-style: bold; }
+.upgrade-name { font-size: 18px; -unity-font-style: bold; }
+.upgrade-desc { font-size: 13px; white-space: normal; color: rgb(190, 202, 218); margin-top: 2px; }
+.upgrade-next { font-size: 13px; color: rgb(255, 227, 163); margin-top: 4px; white-space: normal; }
+.pips { flex-direction: row; margin-top: 6px; }
+.pip { width: 20px; height: 8px; margin-right: 4px; border-radius: 3px; background-color: rgba(255, 255, 255, 0.12); }
+.pip--on { background-color: rgb(255, 200, 97); }
+.buy {
+    width: 120px; height: 46px; flex-shrink: 0;
+    font-size: 17px; -unity-font-style: bold;
+    border-width: 0; border-radius: 8px;
+    background-color: rgb(39, 166, 99); color: rgb(255, 255, 255);
+    transition-duration: 0.12s;
+}
+.buy:hover { background-color: rgb(52, 196, 120); scale: 1.04 1.04; }
+.buy:disabled { background-color: rgba(255, 255, 255, 0.08); color: rgba(232, 238, 247, 0.4); }
