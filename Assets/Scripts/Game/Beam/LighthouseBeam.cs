@@ -63,6 +63,10 @@ namespace Lighthouse.Game
 
         public float Yaw => yaw;
         public float Spread => spread;
+
+        /// <summary>M8: focus as 0 (widest, nearest) … 1 (narrowest, furthest). Drives and follows the touch slider.</summary>
+        public float Focus01 => Mathf.InverseLerp(maxSpread, minSpread, spread);
+        public void SetFocus01(float t) => spread = Mathf.Lerp(maxSpread, minSpread, Mathf.Clamp01(t));
         public float Reach { get; private set; }
         public Vector3 Origin => transform.position;
         public Vector3 Direction => Quaternion.Euler(0f, yaw, 0f) * Vector3.forward;
@@ -87,30 +91,35 @@ namespace Lighthouse.Game
             // The beam is about feel, not physics, so it runs per rendered frame with Time.deltaTime.
             float dt = Time.deltaTime;
             BeamInputFrame frame = input.Read();
+            if (Time.timeScale == 0f) return;   // paused (shop or settings open): the beam waits too
+            // M8: a finger or mouse on a button / slider must not also swing the beam.
+            bool overUi = frame.HasPointer && UiPointer.IsOver(frame.PointerPosition);
 
-            UpdateAim(frame, dt);
-            UpdateFocus(frame, dt);
+            UpdateAim(frame, overUi, dt);
+            UpdateFocus(frame, overUi, dt);
             ApplyToScene();
 
             if (showDebug) DrawDebugSector();
         }
 
-        void UpdateAim(in BeamInputFrame frame, float dt)
+        void UpdateAim(in BeamInputFrame frame, bool overUi, float dt)
         {
+            float speed = GameSettingsService.Current.TurnSpeed;    // M8 setting: 0.5× … 2×
+            float sharpness = turnSharpness * speed;
             // Keys/stick take over while held; moving the mouse (or touching) hands control back to the pointer.
             if (Mathf.Abs(frame.Turn) > 0.01f)
             {
                 aimWithPointer = false;
                 // Keep the target a constant lead L ahead of the current yaw. With smoothing rate s, the yaw then
                 // moves at ≈ s·L degrees/second, so L = keyTurnSpeed / s gives exactly keyTurnSpeed °/s.
-                targetYaw = yaw + frame.Turn * keyTurnSpeed / turnSharpness;
+                targetYaw = yaw + frame.Turn * keyTurnSpeed * speed / sharpness;
             }
-            else if (frame.PointerMoved)
+            else if (frame.PointerMoved && !overUi)
             {
                 aimWithPointer = true;
             }
 
-            if (aimWithPointer && frame.HasPointer && viewCamera != null)
+            if (aimWithPointer && frame.HasPointer && !overUi && viewCamera != null)
             {
                 Ray ray = viewCamera.ScreenPointToRay(frame.PointerPosition);
                 if (BeamMath.TryIntersectHorizontalPlane(
@@ -125,14 +134,15 @@ namespace Lighthouse.Game
                 }
             }
 
-            yaw = Mathf.Repeat(BeamMath.SmoothAngle(yaw, targetYaw, turnSharpness, dt), 360f);
+            yaw = Mathf.Repeat(BeamMath.SmoothAngle(yaw, targetYaw, sharpness, dt), 360f);
         }
 
-        void UpdateFocus(in BeamInputFrame frame, float dt)
+        void UpdateFocus(in BeamInputFrame frame, bool overUi, float dt)
         {
             // Positive focus (W / scroll up) narrows the beam, which by formula 4 makes it reach further.
             spread -= frame.Focus * focusSpeed * dt;
-            spread -= frame.ScrollSteps * scrollStep;
+            int scroll = overUi ? 0 : GameSettingsService.Current.InvertScroll ? -frame.ScrollSteps : frame.ScrollSteps;
+            spread -= scroll * scrollStep;
             spread = Mathf.Clamp(spread, minSpread, maxSpread);
             Reach = BeamMath.ReachForSpread(spread, lightBudget);
         }

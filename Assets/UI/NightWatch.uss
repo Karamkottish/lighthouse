@@ -2,11 +2,39 @@
 
 .pill--hull { color: rgb(255, 227, 163); }
 .pill--hull-low { color: rgb(255, 90, 54); }
+/* M7: tonight's weather. Calm cyan text; turns lightning-white while a flash lights the bay. */
+.pill--storm { color: rgb(127, 227, 255); transition-duration: 0.08s; }
+.pill--storm-flash { color: rgb(255, 255, 255); background-color: rgba(201, 214, 255, 0.35); }
 .pill--ghost {
     border-width: 1px; border-color: rgba(232, 238, 247, 0.4);
     background-color: rgba(14, 22, 36, 0.6); color: rgb(232, 238, 247);
 }
 .pill--ghost:hover { background-color: rgba(14, 22, 36, 0.9); }
+
+/* ---- M8 keeper's tools (bottom-right) ---- */
+.tools { position: absolute; right: 20px; bottom: 20px; align-items: flex-end; }
+.horn-button {
+    width: 150px; height: 64px; margin: 0; padding: 0;
+    border-radius: 32px; border-width: 2px; border-color: rgb(127, 227, 255);
+    background-color: rgba(14, 22, 36, 0.88);
+    color: rgb(127, 227, 255); font-size: 22px; -unity-font-style: bold; letter-spacing: 4px;
+    overflow: hidden; transition-duration: 0.12s;
+}
+.horn-button:hover { scale: 1.05 1.05; }
+.horn-button--ready { background-color: rgba(127, 227, 255, 0.22); color: rgb(232, 248, 255); }
+.horn-button--charging { color: rgba(127, 227, 255, 0.45); border-color: rgba(127, 227, 255, 0.4); }
+/* Recharge bar along the bottom edge of the button (width set from code, 0–100%). */
+.horn-fill { position: absolute; left: 0; bottom: 0; height: 5px; width: 0; background-color: rgb(127, 227, 255); }
+.horn-key { font-size: 12px; letter-spacing: 3px; color: rgba(232, 238, 247, 0.55); margin-top: 4px; -unity-text-align: middle-right; }
+
+.touch {
+    flex-direction: row; align-items: center; margin-bottom: 12px;
+    background-color: rgba(14, 22, 36, 0.8); border-radius: 14px; padding: 6px 12px;
+}
+.touch-label { font-size: 13px; letter-spacing: 2px; -unity-font-style: bold; color: rgb(255, 227, 163); }
+.focus-slider { width: 300px; margin: 0 10px; }
+.focus-slider #unity-tracker { background-color: rgb(38, 54, 79); border-color: rgb(38, 54, 79); height: 8px; margin-top: -4px; }
+.focus-slider #unity-dragger { width: 34px; height: 34px; margin-top: -17px; border-radius: 17px; background-color: rgb(255, 200, 97); border-color: rgb(255, 227, 163); }
 
 /* Panic marker above each ship: colour = panic (set from code), white ring = in your light. */
 .panic-marker {
@@ -19,6 +47,8 @@
 }
 .panic-marker--lit { border-color: rgb(255, 227, 163); border-width: 3px; }
 .panic-marker--frozen { color: rgb(255, 255, 255); }
+/* M8: flashes calm-cyan for a moment when the foghorn's ring reaches the ship. */
+.panic-marker--calmed { border-color: rgb(127, 227, 255); border-width: 4px; }
 
 /* ---- level select ---- */
 .select-backdrop {

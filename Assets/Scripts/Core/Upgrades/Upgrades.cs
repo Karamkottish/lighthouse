@@ -121,6 +121,6 @@ namespace Lighthouse.Core
         public int WrongApprovalFine => Level(UpgradeId.CoastGuardCutter) > 0 ? 100 : 200;
         public float LightBudgetMultiplier => 1f + 0.2f * Level(UpgradeId.FresnelLens);
 
-        static string Key(UpgradeId id) => "lh.upgrade." + id;
+        public static string Key(UpgradeId id) => "lh.upgrade." + id;
     }
 }

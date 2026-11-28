@@ -16,6 +16,8 @@ namespace Lighthouse.Game
         const string MoneyKey = "lh.money";
         const string NightKey = "lh.level2.night";
         const string SeedKey = "lh.level2.seed";
+        public const string BestNightKey = "lh.level2.bestNight";     // M8: highest night survived
+        public const string BestEarnedKey = "lh.level2.bestEarned";   // M8: most money earned in one night
 
         [SerializeField] ShipController shipPrefab;
         [SerializeField] HarborMouth harbor;
@@ -53,7 +55,10 @@ namespace Lighthouse.Game
         public IReadOnlyList<Obstacle> Obstacles => obstacles;
         public Obstacle Island { get; } = new Obstacle(-1, 0f, 0f, 5.2f);
         public BeamSector Beam { get; private set; } = BeamSector.Dark;
-        public bool Lightning { get; set; }                  // the storm (M7) will flash this
+        /// <summary>True while lightning lets every captain see every rock (set by StormDirector, M7).</summary>
+        public bool Lightning { get; set; }
+        /// <summary>Tonight's weather (M7): rain, current, lightning, waves. Chosen with the rocks, from the same seed.</summary>
+        public StormSettings Storm { get; private set; }
 
         // IUpgradeShopBackend
         public int Money => money;
@@ -94,6 +99,8 @@ namespace Lighthouse.Game
 
             Night = night;
             Settings = NightPlan.For(night, baseSeed);      // same seed for the same night → a failed night retries the same rocks
+            Storm = StormPlan.For(night, Settings.Seed);    // …and the same weather
+            Lightning = false;
             List<RockSpec> rocks = RockFieldGenerator.Generate(Settings.Seed, Settings.RockCount);
             obstacles.Clear();
             for (int i = 0; i < rocks.Count; i++) obstacles.Add(rocks[i].ToObstacle(i));
@@ -210,6 +217,13 @@ namespace Lighthouse.Game
             LastNightWon = won;
             LastPerfectBonus = Score.PerfectBonus(won);
             money += LastPerfectBonus;
+            if (won)
+            {
+                // M8: personal bests, shown on the title screen.
+                if (Night > PlayerPrefs.GetInt(BestNightKey, 0)) PlayerPrefs.SetInt(BestNightKey, Night);
+                int tonight = Score.Earned + LastPerfectBonus;
+                if (tonight > PlayerPrefs.GetInt(BestEarnedKey, 0)) PlayerPrefs.SetInt(BestEarnedKey, tonight);
+            }
             if (won) Night++;
             PlayerPrefs.SetInt(NightKey, Night);
             Save();

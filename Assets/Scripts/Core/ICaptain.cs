@@ -12,7 +12,7 @@ namespace Lighthouse.Core
         public readonly float X;
         public readonly float Z;
         public readonly float HeadingDeg;
-        public readonly float ForwardSpeed;  // units/s along the bow
+        public readonly float ForwardSpeed;  // units/s along the bow, through the water (= over ground when there's no current)
 
         public CaptainContext(float time, float deltaTime, float x, float z, float headingDeg, float forwardSpeed)
         {

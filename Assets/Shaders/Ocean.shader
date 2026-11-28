@@ -126,6 +126,9 @@ Shader "Lighthouse/Ocean"
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #pragma multi_compile_fog
+            // M8 Graphics: Low. A global keyword (QualityApplier) selects a cheaper variant: normals from the vertex
+            // shader instead of recomputing 4 waves + 3 ripples for every pixel.
+            #pragma multi_compile _ LIGHTHOUSE_LOW_QUALITY
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 
             struct Attributes
@@ -140,6 +143,7 @@ Shader "Lighthouse/Ocean"
                 float2 baseXZ     : TEXCOORD1;   // where this point rests on a flat sea
                 float  crest      : TEXCOORD2;   // 0 = trough, 1 = highest possible crest
                 float  fogFactor  : TEXCOORD3;
+                float3 normalWS   : TEXCOORD4;   // per-vertex wave normal (used by the Low quality variant)
             };
 
             Varyings OceanVert(Attributes input)
@@ -154,15 +158,20 @@ Shader "Lighthouse/Ocean"
                 o.positionCS = TransformWorldToHClip(world);
                 o.crest = saturate(offset.y / max(_AmplitudeSum, 1e-3) * 0.5 + 0.5);
                 o.fogFactor = ComputeFogFactor(o.positionCS.z);
+                o.normalWS = n;
                 return o;
             }
 
             half4 OceanFrag(Varyings i) : SV_Target
             {
                 // Per-pixel normal (recomputed from the same waves): crisp highlights without a denser mesh.
+                #if defined(LIGHTHOUSE_LOW_QUALITY)
+                float3 N = normalize(i.normalWS);
+                #else
                 float3 offset, N;
                 OceanDisplace(i.baseXZ, offset, N);
                 N = normalize(N + RippleNormal(i.baseXZ, _OceanTime));
+                #endif
 
                 float3 V = GetWorldSpaceNormalizeViewDir(i.positionWS);
                 float NdotV = saturate(dot(N, V));

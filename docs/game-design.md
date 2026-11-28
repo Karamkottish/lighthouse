@@ -28,9 +28,9 @@ You never touch the ships; you only **show** them the world. Losing a ship shoul
 | Action | Mouse / keyboard | Gamepad | Touch |
 |---|---|---|---|
 | Aim the beam | Point the mouse at the sea, **or** A/D, ←/→ | Left stick X | Drag on the sea |
-| Focus (narrow and long ↔ wide and short) | Scroll wheel, **or** W/S, ↑/↓ | RT / LT | Focus slider (M8) |
-| Foghorn: calm nearby ships (cooldown) | Space | A / South | Horn button (M8) |
-| Pause | Esc | Start | Pause button |
+| Focus (narrow and long ↔ wide and short) | Scroll wheel, **or** W/S, ↑/↓ | RT / LT | WIDE ↔ FAR slider |
+| Foghorn: a ring that calms the crews it reaches (more when close; 12 s cooldown) | Space | A / South | HORN button |
+| Pause + settings | Esc | Start | MENU button |
 
 ## Core rules
 1. **Light budget.** The beam always lights the same *area*. A narrow beam reaches far; a wide one stays close
@@ -64,6 +64,11 @@ panic ──► wander noise ──┘            │
 | 4 | 10 | 3 | 14 | 0.022 | lightning |
 | 5+ | +2 per night | +1 every 2 nights | +2 | +0.002 (cap 0.03) | full storm |
 
+**The storm (M7, [06-m7-the-storm.md](06-m7-the-storm.md))** adds, per night: a **current** across the route (0 / 0.15 / 0.25 / 0.30 m/s,
+then +0.03, max 0.45). Captains crab into it, frozen crews drift with it. **Lightning** from night 4 (every ~22 s, then more often):
+each strike shows captains **every rock for 0.5 s**, and its thunder (≈3 s per km later) shakes the camera and adds panic.
+Rain and waves grow too. Same seed → same weather on a retry.
+
 Hull tokens: **3 per night**. Lose them all and the night fails, but you can retry the same seed.
 
 ## Scoring
@@ -71,7 +76,7 @@ Hull tokens: **3 per night**. Lose them all and the night fails, but you can ret
 - Calm bonus: **+50** if the ship's average panic was below 0.3
 - Close call: **+25** if it passed within 1.5 units of a rock without wrecking
 - Perfect night (no wrecks): **×1.5**
-- Best night and best score are saved locally (PlayerPrefs, M8).
+- Best night survived and best single-night earnings are saved locally and shown on the title screen (M8).
 
 ## Feel targets
 - Beam rotation feels heavy but responsive: exponential smoothing with sharpness about 8 (≈ 0.3 s to settle).

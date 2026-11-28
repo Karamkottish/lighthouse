@@ -9,7 +9,8 @@ namespace Lighthouse.Game
     ///
     /// Material setup (done in the editor, see the M1 doc): URP/Unlit, Surface Type Transparent,
     /// Blending Mode Additive, Render Face Both. Additive means light only ever brightens the scene,
-    /// like real light scattering in rain. M7 replaces this with a Shader Graph with soft side edges.
+    /// like real light scattering in rain. Since M7 the material uses the hand-written Lighthouse/BeamVolume shader
+    /// (soft side edges, mist, rain streaks); it reads the same _BaseMap fade texture and _BaseColor set here.
     /// </summary>
     [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
     public sealed class BeamConeMesh : MonoBehaviour

@@ -85,6 +85,12 @@ namespace Lighthouse.Game
             set { waveScale = Mathf.Clamp(value, 0f, 2f); dirty = true; }
         }
 
+        /// <summary>
+        /// M7: the surface current (world velocity of the water itself, m/s, y = 0). Zero on a calm day; the storm sets it.
+        /// Ships feel it through their water drag (ShipController), captains lean into it (crab angle).
+        /// </summary>
+        public Vector3 Current { get; set; }
+
         /// <summary>Water height (y) at a world position, right now. Same maths as the shader.</summary>
         public float HeightAt(float x, float z) => OceanMath.HeightAt(core, WaveCount, waveScale, x, z, CurrentTime);
         public float HeightAt(Vector3 p) => HeightAt(p.x, p.z);

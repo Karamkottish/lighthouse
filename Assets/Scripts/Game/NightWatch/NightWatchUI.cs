@@ -14,14 +14,23 @@ namespace Lighthouse.Game
     {
         [SerializeField] NightWatchDirector director;
         [SerializeField] Camera viewCamera;
+        [Tooltip("M8: the foghorn (HORN button + recharge bar).")]
+        [SerializeField] FoghornController foghorn;
+        [Tooltip("M8: the beam, for the touch focus slider.")]
+        [SerializeField] LighthouseBeam beam;
         [SerializeField] float markerHeight = 3f;
         [SerializeField] Color calm = new Color(0.5f, 0.89f, 1f);
         [SerializeField] Color panic = new Color(1f, 0.35f, 0.21f);
 
         VisualElement root, markersLayer, summary;
-        Label nightLabel, hullLabel, savedLabel, moneyLabel, toast, hint, summaryTitle, summaryBody;
+        Label nightLabel, hullLabel, savedLabel, stormLabel, moneyLabel, toast, hint, summaryTitle, summaryBody;
         Button summaryButton, switchButton, summarySwitchButton;
         readonly Dictionary<NightShip, Label> markers = new Dictionary<NightShip, Label>();
+        readonly Dictionary<NightShip, float> calmedUntil = new Dictionary<NightShip, float>();
+        VisualElement touch, hornFill;
+        Button hornButton;
+        Slider focusSlider;
+        bool draggingFocus;
         readonly List<NightShip> scratch = new List<NightShip>();
         float toastUntil;
 
@@ -34,6 +43,7 @@ namespace Lighthouse.Game
             nightLabel = root.Q<Label>("night-label");
             hullLabel = root.Q<Label>("hull-label");
             savedLabel = root.Q<Label>("saved-label");
+            stormLabel = root.Q<Label>("storm-label");
             moneyLabel = root.Q<Label>("money-label");
             toast = root.Q<Label>("toast");
             hint = root.Q<Label>("hint");
@@ -42,6 +52,26 @@ namespace Lighthouse.Game
             summaryButton = root.Q<Button>("summary-button");
             switchButton = root.Q<Button>("switch-button");
             summarySwitchButton = root.Q<Button>("summary-switch-button");
+
+            // M8 tools.
+            touch = root.Q("touch");
+            focusSlider = root.Q<Slider>("focus-slider");
+            hornButton = root.Q<Button>("horn-button");
+            hornFill = root.Q("horn-fill");
+            if (hornButton != null) hornButton.clicked += OnHorn;
+            if (focusSlider != null)
+            {
+                focusSlider.RegisterValueChangedCallback(OnFocusSlider);
+                // While the finger is on the slider it drives the beam; otherwise the slider follows the beam (keys, wheel).
+                focusSlider.RegisterCallback<PointerDownEvent>(_ => draggingFocus = true, TrickleDown.TrickleDown);
+                focusSlider.RegisterCallback<PointerUpEvent>(_ => draggingFocus = false, TrickleDown.TrickleDown);
+                focusSlider.RegisterCallback<PointerCaptureOutEvent>(_ => draggingFocus = false);
+            }
+            if (foghorn != null) foghorn.ShipCalmed += OnShipCalmed;
+            GameSettingsService.Changed += ApplyTouchVisibility;
+            ApplyTouchVisibility();
+            // Buttons must not keep keyboard focus, or Space (the foghorn) would also "click" the last one used.
+            root.Query<Button>().ForEach(b => b.focusable = false);
 
             summaryButton.clicked += OnContinue;
             switchButton.clicked += LevelManager.ReturnToLevelSelect;
@@ -59,6 +89,9 @@ namespace Lighthouse.Game
         void OnDisable()
         {
             if (summaryButton != null) summaryButton.clicked -= OnContinue;
+            if (hornButton != null) hornButton.clicked -= OnHorn;
+            if (foghorn != null) foghorn.ShipCalmed -= OnShipCalmed;
+            GameSettingsService.Changed -= ApplyTouchVisibility;
             if (switchButton != null) switchButton.clicked -= LevelManager.ReturnToLevelSelect;
             if (summarySwitchButton != null) summarySwitchButton.clicked -= LevelManager.ReturnToLevelSelect;
             if (director != null)
@@ -78,6 +111,8 @@ namespace Lighthouse.Game
             hullLabel.EnableInClassList("pill--hull-low", director.HullTokens <= 1);
             savedLabel.text = $"Saved {director.Score.Saved} / {director.Settings.ShipCount}";
             moneyLabel.text = $"${director.Money:N0}";
+            if (stormLabel != null) stormLabel.EnableInClassList("pill--storm-flash", director.Lightning);
+            UpdateTools();
             UpdateMarkers();
             if (toastUntil > 0f && Time.unscaledTime > toastUntil)
             {
@@ -105,6 +140,7 @@ namespace Lighthouse.Game
             {
                 markers[gone].RemoveFromHierarchy();
                 markers.Remove(gone);
+                calmedUntil.Remove(gone);
             }
 
             foreach (KeyValuePair<NightShip, Label> pair in markers)
@@ -127,7 +163,40 @@ namespace Lighthouse.Game
                 m.text = s.Brain.Panic.Frozen ? "!!" : "";
                 m.EnableInClassList("panic-marker--lit", s.Brain.IsLit);
                 m.EnableInClassList("panic-marker--frozen", s.Brain.Panic.Frozen);
+                m.EnableInClassList("panic-marker--calmed", calmedUntil.TryGetValue(s, out float until) && Time.time < until);
             }
+        }
+
+        // ---- M8 keeper's tools -------------------------------------------------------------------------
+
+        void UpdateTools()
+        {
+            if (foghorn != null && hornButton != null)
+            {
+                bool ready = foghorn.Ready;
+                hornButton.EnableInClassList("horn-button--ready", ready);
+                hornButton.EnableInClassList("horn-button--charging", !ready);
+                hornFill.style.width = Length.Percent(foghorn.Charge01 * 100f);
+            }
+            if (beam != null && focusSlider != null && !draggingFocus && touch != null && !touch.ClassListContains("hidden"))
+                focusSlider.SetValueWithoutNotify(beam.Focus01);
+        }
+
+        void OnHorn()
+        {
+            if (foghorn != null) foghorn.Sound();
+        }
+
+        void OnFocusSlider(ChangeEvent<float> e)
+        {
+            if (beam != null) beam.SetFocus01(e.newValue);
+        }
+
+        void OnShipCalmed(NightShip ship, float amount) => calmedUntil[ship] = Time.time + 0.6f;
+
+        void ApplyTouchVisibility()
+        {
+            if (touch != null) touch.EnableInClassList("hidden", !GameSettingsService.TouchControlsVisible);
         }
 
         void OnNightStarted()
@@ -135,7 +204,21 @@ namespace Lighthouse.Game
             summary.AddToClassList("hidden");
             hint.RemoveFromClassList("hidden");
             NightSettings n = director.Settings;
-            ShowToast($"Night {n.Night}: {n.ShipCount} ships expected, {n.RockCount} rocks in the bay. Keep them in the light.", true, 6f);
+            if (stormLabel != null && director.Storm != null) stormLabel.text = director.Storm.Describe();   // once per night, no per-frame strings
+            ShowToast($"Night {n.Night}: {n.ShipCount} ships expected, {n.RockCount} rocks in the bay. Keep them in the light." + StormNote(), true, 7f);
+        }
+
+        /// <summary>M7: one sentence about tonight's weather, so the player knows what changed.</summary>
+        string StormNote()
+        {
+            StormSettings w = director.Storm;
+            if (w == null) return "";
+            string note = "";
+            if (w.CurrentSpeed > 0.01f)
+                note += $" A current pushes ships {StormSettings.Compass(w.CurrentBearing)}: captains lean into it, but a frozen crew drifts.";
+            if (w.HasLightning)
+                note += " Lightning tonight: each flash shows captains every rock for a moment, but thunder scares the crews.";
+            return note;
         }
 
         void OnShipSaved(NightShip ship, int reward)

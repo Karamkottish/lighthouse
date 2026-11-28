@@ -18,11 +18,14 @@ namespace Lighthouse.EditorTools
         const string ScenePath = "Assets/Scenes/Bay.unity";
 
         [MenuItem("Lighthouse/Level 2 · Night Watch (+ level select)", priority = 100)]
-        static void Build()
+        static void BuildMenu() => Build(askToSave: true);
+
+        /// <summary>Builds Level 1 + shop + Level 2 + level select. Returns the Level 2 director (null if cancelled). Used by M7.</summary>
+        internal static NightWatchDirector Build(bool askToSave)
         {
-            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            if (askToSave && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return null;
             ClearanceDirector level1 = UpgradeSetupMenu.Build(askToSave: false);
-            if (level1 == null) return;
+            if (level1 == null) return null;
             Scene scene = SceneManager.GetActiveScene();
 
             var panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>("Assets/UI/LighthousePanelSettings.asset");
@@ -32,7 +35,7 @@ namespace Lighthouse.EditorTools
             if (panelSettings == null || nightUxml == null || selectUxml == null || shopUxml == null)
             {
                 EditorUtility.DisplayDialog("Lighthouse", "Some Assets/UI files are missing. Run the copy script again.", "OK");
-                return;
+                return null;
             }
 
             foreach (GameObject root in scene.GetRootGameObjects())
@@ -117,6 +120,7 @@ namespace Lighthouse.EditorTools
             AssetDatabase.SaveAssets();
             Selection.activeGameObject = level2;
             Debug.Log("[Lighthouse] Level 2 ready. Press Play → pick 'Night Watch'. Aim the beam at ships and the rocks ahead of them.");
+            return director;
         }
 
         static void SetArray(SerializedProperty prop, params GameObject[] items)

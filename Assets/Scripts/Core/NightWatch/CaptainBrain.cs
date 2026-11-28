@@ -72,6 +72,23 @@ namespace Lighthouse.Core
             sum += Value * dt;
             time += dt;
         }
+
+        /// <summary>
+        /// M8: a reassuring sound (the foghorn). Removes panic at once. A frozen crew starts moving again only if this
+        /// brings it below the same 0.75 threshold as the light does (the hysteresis rule is unchanged).
+        /// </summary>
+        public void Calm(float amount)
+        {
+            Value = Math.Clamp(Value - amount, 0f, 1f);
+            if (Frozen && Value < 0.75f) Frozen = false;
+        }
+
+        /// <summary>M7: a sudden fright (a thunderclap). Adds panic at once; can push a nervous crew over the edge.</summary>
+        public void Startle(float amount)
+        {
+            Value = Math.Clamp(Value + amount, 0f, 1f);
+            if (Value >= 1f) Frozen = true;
+        }
     }
 
     /// <summary>
@@ -93,6 +110,7 @@ namespace Lighthouse.Core
         readonly float phase;
         int index;
         bool litNow;
+        float currentX, currentZ;
 
         public CaptainBrain(float[] routeX, float[] routeZ, int seed)
         {
@@ -112,14 +130,27 @@ namespace Lighthouse.Core
 
         public void See(Obstacle o) => memory.Remember(o);
 
+        /// <summary>M7: the current the captain feels (m/s, world x/z). Captains always know it, even in the dark.</summary>
+        public void SetCurrent(float x, float z)
+        {
+            currentX = x;
+            currentZ = z;
+        }
+
         public ShipCommand Decide(in CaptainContext c)
         {
             float dt = c.DeltaTime;
             memory.Decay(dt);
 
+            // Look along where the ship is actually GOING (its track), not just where the bow points: in a current
+            // the ship crabs, and a rock on the track can sit outside the bow's corridor (M7).
             float h = c.HeadingDeg * BeamMath.Deg2Rad;
-            float fx = (float)Math.Sin(h), fz = (float)Math.Cos(h);
-            float rx = fz, rz = -fx;                          // starboard direction
+            float v = Math.Max(c.ForwardSpeed, 1.2f);
+            float fx = (float)Math.Sin(h) * v + currentX, fz = (float)Math.Cos(h) * v + currentZ;
+            float flen = (float)Math.Sqrt(fx * fx + fz * fz);
+            fx /= flen;
+            fz /= flen;
+            float rx = fz, rz = -fx;                          // starboard of the track
 
             // ---- avoidance from REMEMBERED rocks only ----
             float ax = 0f, az = 0f, nearestAhead = float.MaxValue;
@@ -157,8 +188,8 @@ namespace Lighthouse.Core
             }
             float sx = tx / Math.Max(dist, 0.01f), sz = tz / Math.Max(dist, 0.01f);
 
-            // ---- combine, then wander with panic ----
-            float desiredBearing = BeamMath.BearingDeg(sx + ax, sz + az);
+            // ---- combine, lean into the current (M7 crab angle), then wander with panic ----
+            float desiredBearing = ShipMath.CrabBearing(sx + ax, sz + az, currentX, currentZ, Math.Max(c.ForwardSpeed, 1.2f));
             float wander = (float)(0.6 * Math.Sin(0.7 * c.Time + phase) + 0.4 * Math.Sin(1.9 * c.Time + 2.0 * phase));
             desiredBearing += panic.Value * WanderDegrees * wander;
 

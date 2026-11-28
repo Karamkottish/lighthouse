@@ -9,13 +9,27 @@
             <ui:Label name="night-label" class="pill" text="LEVEL 2 · NIGHT 1" />
             <ui:Label name="hull-label" class="pill pill--hull" text="Hulls 3 / 3" />
             <ui:Label name="saved-label" class="pill" text="Saved 0 / 4" />
+            <ui:Label name="storm-label" class="pill pill--storm" text="Light rain" />
             <ui:Label name="money-label" class="pill pill--money" text="$0" />
             <ui:Button name="shop-button" class="pill pill--button" text="UPGRADE SHOP" />
             <ui:Button name="switch-button" class="pill pill--ghost" text="LEVELS" />
         </ui:VisualElement>
 
-        <ui:Label name="hint" class="hint" text="Ships only see what your beam lights. Keep each ship and the rocks ahead of it in the light. Mouse = aim, scroll = narrow (far) / wide (near)." />
+        <ui:Label name="hint" class="hint" text="Ships only see what your beam lights. Keep each ship and the rocks ahead of it in the light. Mouse = aim, scroll = narrow (far) / wide (near), Space = foghorn (calms the crews it reaches)." />
         <ui:Label name="toast" class="card toast hidden" text="" />
+
+        <!-- M8 keeper's tools (bottom-right): focus slider for touch screens, and the foghorn with its recharge bar. -->
+        <ui:VisualElement class="tools" picking-mode="Ignore">
+            <ui:VisualElement name="touch" class="touch hidden">
+                <ui:Label class="touch-label" text="WIDE" />
+                <ui:Slider name="focus-slider" low-value="0" high-value="1" value="0.5" class="focus-slider" />
+                <ui:Label class="touch-label" text="FAR" />
+            </ui:VisualElement>
+            <ui:Button name="horn-button" class="horn-button" text="HORN">
+                <ui:VisualElement name="horn-fill" class="horn-fill" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Label name="horn-key" class="horn-key" text="SPACE" />
+        </ui:VisualElement>
 
         <ui:VisualElement name="summary" class="card summary hidden">
             <ui:Label name="summary-title" class="ship-name" text="NIGHT COMPLETE" />

@@ -60,7 +60,15 @@ namespace Lighthouse.Game
         [SerializeField] Preset day = DefaultDay();
         [SerializeField] Preset night = DefaultNight();
 
+        [Header("Lightning flash (M7, palette token lightning)")]
+        [SerializeField] Color flashLight = new Color32(0xC9, 0xD6, 0xFF, 0xFF);
+        [Tooltip("Extra moon intensity at the peak of a flash.")]
+        [SerializeField] float flashIntensity = 2.4f;
+        [SerializeField] Color flashZenith = new Color32(0x3A, 0x4A, 0x78, 0xFF);
+        [SerializeField] Color flashHorizon = new Color32(0x8C, 0x9C, 0xC8, 0xFF);
+
         bool needsApply = true;
+        float flash;
 
         public Mode CurrentMode => mode;
 
@@ -68,6 +76,40 @@ namespace Lighthouse.Game
         {
             mode = newMode;
             Apply();
+        }
+
+        /// <summary>
+        /// M7: a lightning flash, k = 0 (none) … 1 (peak). Brightens the moon and the sky, and keeps the
+        /// "horizon = fog = background" rule while doing it. Cheap enough to call every frame
+        /// (a few colour and float sets, no DynamicGI).
+        /// </summary>
+        public void SetFlash(float k)
+        {
+            k = Mathf.Clamp01(k);
+            if (k == flash || (k > 0f && Mathf.Abs(k - flash) < 0.002f)) return;   // always land exactly on 0
+            flash = k;
+            Preset p = mode == Mode.Day ? day : night;
+
+            if (sun != null)
+            {
+                sun.intensity = p.sunIntensity + flashIntensity * k;
+                sun.color = Color.Lerp(p.sunColor, flashLight, k);
+            }
+            Color zenith = Color.Lerp(p.skyZenith, flashZenith, k);
+            Color horizon = Color.Lerp(p.skyHorizon, flashHorizon, k * 0.8f);
+            if (skyMaterial != null)
+            {
+                skyMaterial.SetColor("_Zenith", zenith);
+                skyMaterial.SetColor("_Horizon", horizon);
+            }
+            RenderSettings.fogColor = horizon;
+            Camera cam = Camera.main;
+            if (cam != null) cam.backgroundColor = horizon;
+            if (oceanMaterial != null)
+            {
+                oceanMaterial.SetColor("_SkyZenith", zenith);
+                oceanMaterial.SetColor("_SkyHorizon", horizon);
+            }
         }
 
         void OnEnable() => needsApply = true;
@@ -86,6 +128,7 @@ namespace Lighthouse.Game
         public void Apply()
         {
             needsApply = false;
+            flash = 0f;
             Preset p = mode == Mode.Day ? day : night;
 
             if (sun != null)

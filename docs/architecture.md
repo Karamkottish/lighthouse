@@ -23,7 +23,7 @@
 | Assembly | Folder | References | Contains |
 |---|---|---|---|
 | `Lighthouse.Core` | `Assets/Scripts/Core` | nothing (System only) | `BeamMath` (M1); `BeamSector`, `ShipCommand`, `ICaptain` (M2/M4); `ObstacleMemory`, `PanicModel`, `CaptainBrain` (M5); `NightSchedule`, `ScoreKeeper` (M6) |
-| `Lighthouse.Game` | `Assets/Scripts/Game` | Core, `Unity.InputSystem` | `LighthouseBeam`, `BeamInput`, `BeamConeMesh`, `CameraSway` (M1); `ShipController`, `Harbor` (M2); `RockField`, `LowPolyRockMesh` (M3); `ShipSensors` (M4); `ShipSpawner`, `GameDirector`, HUD (M6) … |
+| `Lighthouse.Game` | `Assets/Scripts/Game` | Core, `Unity.InputSystem`, URP Core + Universal runtime (M8) | `LighthouseBeam`, `BeamInput`, `BeamConeMesh`, `CameraSway` (M1); `ShipController`, `Harbor` (M2); `RockField`, `LowPolyRockMesh` (M3); `ShipSensors` (M4); `ShipSpawner`, `GameDirector`, HUD (M6) … |
 | `Lighthouse.Editor` | `Assets/Scripts/Editor` | Game, URP runtime (Editor platform only) | `SetupUtil`, `M1SetupMenu`, `M2SetupMenu`: the one-click "Lighthouse" menu. Never included in the web build. |
 | `Lighthouse.Tests` (M5) | `Assets/Tests` | Core, NUnit | EditMode unit tests |
 
@@ -40,6 +40,17 @@
 | L1½ | `Upgrades` (`UpgradeCatalog`, `UpgradeState`, `IKeyValueStore`), `MeshData`, `HullGenerator`, `ShipBlueprints` | `ShipModelBuilder` (+ `OwnedMesh`, `Spinner`), `ShipMaterialSet`, `BaseUpgradeVisuals`, `UpgradeShopUI`, `PlayerPrefsStore`; editor: `UpgradeSetupMenu`, `BuildMenu` (Windows .exe) |
 
 | L2 | `BeamSector`, `SensorMath`, `ObstacleMemory`, `PanicModel`, `CaptainBrain`, `CaptainSenses`, `NightPlan`, `NightScore`, `RockFieldGenerator`, `RockMesh` | `NightShip`, `NightWatchDirector`, `RockField` (+ `WreckHazard`), `NightWatchUI`, `LevelManager`; `IUpgradeShopBackend` lets one shop serve both levels |
+
+| M7 | `StormSettings`, `StormPlan`, `StormCurrent`, `LightningSchedule`, `LightningStrike`, `LightningBolt`; `ShipMath.CrabBearing`; `PanicModel.Startle` | `StormDirector`, `LightningBoltView`; `OceanSurface.Current`, `TimeOfDay.SetFlash`; shaders `Lighthouse/BeamVolume`, `Lighthouse/Glow`; editor: `M7StormSetupMenu` |
+
+| M8 | `FoghornModel`, `PanicModel.Calm`, `GameSettings` (+ decibel volume) | `FoghornController`, `GameSettingsService` (+ `UiPointer`), `QualityApplier`, `SettingsMenu`; global shader keyword `LIGHTHOUSE_LOW_QUALITY`; editor: `M8ToolsSetupMenu` |
+
+**Settings are a tiny global store:** `GameSettingsService.Current` (lazy-loaded from PlayerPrefs) + `Save()` + a `Changed` event.
+Readers (`LighthouseBeam`, `QualityApplier`, `NightWatchUI`) never hold their own copy, so they can't disagree.
+
+**Weather is data, the water moves:** the storm never pushes ships directly. It sets `OceanSurface.Current`; every
+`ShipController` applies drag *relative to the water*, and every captain reads the same current to crab against it.
+One value, two consumers that can't disagree (the same idea as the CPU/GPU ocean twin).
 
 **Levels in one scene:** each level is a set of GameObjects (director, UI, props) that start inactive; `LevelManager`
 switches one set on and sets day/night. "Back to level select" reloads the scene.

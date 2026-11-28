@@ -1,0 +1,45 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <!-- M8 settings / pause menu. Always on top (its UIDocument has a higher sorting order). SettingsMenu.cs wires it. -->
+    <Style src="Clearance.uss" />
+    <Style src="Settings.uss" />
+    <ui:VisualElement name="settings-root" class="layer" picking-mode="Ignore">
+        <ui:Button name="menu-button" class="menu-button" text="MENU" />
+
+        <ui:VisualElement name="settings" class="settings-backdrop hidden">
+            <ui:VisualElement class="card settings-card">
+                <ui:Label class="settings-title" text="PAUSED" />
+                <ui:ScrollView class="settings-scroll">
+
+                    <ui:Label class="settings-section" text="GRAPHICS" />
+                    <ui:VisualElement class="seg-row">
+                        <ui:Button name="gfx-high" class="seg" text="HIGH" />
+                        <ui:Button name="gfx-low" class="seg" text="LOW" />
+                    </ui:VisualElement>
+                    <ui:Label name="gfx-note" class="settings-note" text="" />
+
+                    <ui:Label class="settings-section" text="SOUND" />
+                    <ui:Slider name="volume" low-value="0" high-value="1" value="0.8" class="settings-slider" />
+                    <ui:Label name="volume-note" class="settings-note" text="" />
+
+                    <ui:Label class="settings-section" text="BEAM" />
+                    <ui:Slider name="turn" low-value="0.5" high-value="2" value="1" class="settings-slider" />
+                    <ui:Label name="turn-note" class="settings-note" text="" />
+                    <ui:Toggle name="invert-scroll" class="settings-toggle" label="Invert scroll wheel" />
+
+                    <ui:Label class="settings-section" text="TOUCH CONTROLS (FOCUS SLIDER)" />
+                    <ui:VisualElement class="seg-row">
+                        <ui:Button name="touch-auto" class="seg" text="AUTO" />
+                        <ui:Button name="touch-on" class="seg" text="ON" />
+                        <ui:Button name="touch-off" class="seg" text="OFF" />
+                    </ui:VisualElement>
+
+                    <ui:Label class="settings-section" text="CONTROLS" />
+                    <ui:Label class="settings-help" text="Aim the beam: mouse · A / D · left stick · drag on the sea&#10;Focus (narrow = far, wide = near): scroll · W / S · triggers · slider&#10;Foghorn (Level 2): Space · gamepad A · HORN button&#10;Pause / this menu: Esc · gamepad Start · MENU" />
+
+                    <ui:Button name="reset-progress" class="btn btn--quiet settings-reset" text="Reset all progress" />
+                </ui:ScrollView>
+                <ui:Button name="settings-close" class="btn btn--approve settings-resume" text="Resume" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

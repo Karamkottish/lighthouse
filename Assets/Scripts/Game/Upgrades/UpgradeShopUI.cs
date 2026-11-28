@@ -25,6 +25,11 @@ namespace Lighthouse.Game
 
         IUpgradeShopBackend Backend => backendBehaviour as IUpgradeShopBackend;
         public bool IsOpen { get; private set; }
+        /// <summary>M8: is any shop open (either level's)? The settings menu leaves Esc to the shop then.</summary>
+        public static bool AnyOpen => openCount > 0;
+        /// <summary>Frame on which a shop last closed, so the same Esc press doesn't also open the settings menu.</summary>
+        public static int LastClosedFrame { get; private set; } = -1;
+        static int openCount;
 
         void OnEnable()
         {
@@ -62,7 +67,12 @@ namespace Lighthouse.Game
             if (doneButton != null) doneButton.clicked -= Close;
             if (quitButton != null) quitButton.clicked -= Quit;
             if (Backend != null) Backend.UpgradeBought -= OnUpgradeBought;
-            if (IsOpen) Time.timeScale = 1f;
+            if (IsOpen)
+            {
+                IsOpen = false;
+                openCount = System.Math.Max(0, openCount - 1);
+                Time.timeScale = 1f;
+            }
         }
 
         void Update()
@@ -74,8 +84,9 @@ namespace Lighthouse.Game
 
         public void Open()
         {
-            if (Backend == null || Backend.Upgrades == null || shop == null) return;
+            if (Backend == null || Backend.Upgrades == null || shop == null || IsOpen) return;
             IsOpen = true;
+            openCount++;
             Time.timeScale = 0f;        // ships, timers and physics freeze; UI keeps working
             shop.RemoveFromClassList("hidden");
             Rebuild();
@@ -83,6 +94,11 @@ namespace Lighthouse.Game
 
         public void Close()
         {
+            if (IsOpen)
+            {
+                openCount = System.Math.Max(0, openCount - 1);
+                LastClosedFrame = Time.frameCount;
+            }
             IsOpen = false;
             Time.timeScale = 1f;
             shop?.AddToClassList("hidden");

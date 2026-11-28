@@ -49,6 +49,7 @@ Defined in code later as `StormPalette` (M6). Never hand-type a different shade.
 | `ui.text` / `ui.muted` | `#E8EEF7` / `#8FA0B8` | Text (contrast ratio over 12:1 on the panel colour) |
 | `ui.accent` | `#FFC861` | Brass-gold accent: buttons, highlights |
 | `ui.success` | `#3DFF9A` | Saved ships |
+| `lightning` | `#C9D6FF` (bolt × 6 for bloom; sky flash zenith `#3A4A78`, horizon `#8C9CC8`) | Lightning bolt, flash light, storm pill flash (M7). Cold: it's the storm, not safety |
 
 **Colour-blind safety:** panic is shown by **pulse speed and an icon**, not by red alone. Harbor lights also differ in
 **blink pattern** (port: steady, starboard: blinking).
@@ -100,7 +101,8 @@ crest and shore foam; see [ocean-and-daylight.md](ocean-and-daylight.md).
 - **Materials:** URP Lit for everything the beam should light (sea, rocks, hulls, tower). Smoothness
   is the key: sea 0.85 (glossy highlights where the beam hits), rocks 0.35 (wet), tower 0.2, hulls 0.3.
 - **The beam is two things:** a real **spot light** (lights the sea and rocks) and a **fake volumetric cone**
-  (additive transparent mesh with a soft falloff texture, M1; upgraded to a Shader Graph with soft edges in M7).
+  (additive transparent mesh with a soft falloff texture, M1; since M7 the hand-written `Lighthouse/BeamVolume` shader:
+  soft |N·V| edges, drifting mist, rain streaks only inside the light).
 - **Scale:** 1 unit ≈ 1 m. Tower about 10 m, ships 2–3 m long, bay radius about 50 m.
 
 ## 5. Motion ("juice") plan
@@ -118,9 +120,10 @@ crest and shore foam; see [ocean-and-daylight.md](ocean-and-daylight.md).
 | Lit rocks get a brief "noticed" glint for captains | small emissive flash | M4 |
 | Panic ring pulse above ships (speed ∝ panic) | sprite billboard ring | M5 |
 | "Saved" sparkle and floating +100 at the harbor | particles + UI | M6 |
-| Animated water: waves, fresnel, foam near rocks | Shader Graph | M7 |
-| Lightning: sky flash, moon intensity spike, thunder shake | Light animation + `CameraSway.AddTrauma` | M7 |
-| Foghorn: expanding `calm` ring on the water | scaled ring mesh | M8 |
+| Animated water: waves, fresnel, foam | hand-written `Lighthouse/Ocean` (Gerstner) | M2½ ✅ (rougher each storm night, M7) |
+| Lightning: fractal bolt, sky + moon flash, delayed thunder shake | `LightningBoltView` + `TimeOfDay.SetFlash` + `CameraSway.AddTrauma` | M7 ✅ |
+| Rain slants with the wind; mist drifts in the beam | particle velocity + global `_StormWind` | M7 ✅ |
+| Foghorn: expanding `calm` ring riding the waves; calmed markers flash cyan | LineRenderer on `OceanSurface.HeightAt` + `Lighthouse/Glow` | M8 ✅ |
 
 Easing: smooth-step or ease-out. UI pops take 0.15–0.35 s. The world moves slowly; the UI responds quickly.
 
@@ -144,7 +147,8 @@ Easing: smooth-step or ease-out. UI pops take 0.15–0.35 s. The world moves slo
 | Draw calls / SetPass | ≤ 150 (SRP Batcher on; share materials) |
 | Procedural textures | ≤ 256×256 each |
 
-A **Graphics: High / Low** setting (M8) turns off film grain, reduces rain, disables bloom and simplifies the water shader.
+A **Graphics: High / Low** setting (M8 ✅, MENU → Graphics) turns off film grain, reduces rain to 500, disables bloom and simplifies the
+water and beam shaders (global keyword `LIGHTHOUSE_LOW_QUALITY`). Phones start on Low.
 
 ---
 

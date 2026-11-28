@@ -26,6 +26,8 @@ and guide every ship home before dawn.
 | [docs/03-level-1-harbor-clearance.md](docs/03-level-1-harbor-clearance.md) | 🛃 **Level 1: Harbor Clearance**: rules, money, UI Toolkit (UXML ≈ HTML, USS ≈ CSS), procedural captain portraits |
 | [docs/04-upgrade-shop-and-realistic-ships.md](docs/04-upgrade-shop-and-realistic-ships.md) | 🏗 **Upgrade Shop**, lofted procedural ship hulls, harbor buildings, and the **Windows .exe** build |
 | [docs/05-level-2-night-watch.md](docs/05-level-2-night-watch.md) | 🌙 **Level 2: Night Watch**: lit-sector test, ray–circle sensors, captain memory, steering behaviours, panic with hysteresis, procedural rocks |
+| [docs/06-m7-the-storm.md](docs/06-m7-the-storm.md) | ⛈ **M7: The Storm**: current and crab angle, Poisson lightning, thunder delay, fractal bolts, the volumetric beam shader |
+| [docs/07-m8-keepers-tools.md](docs/07-m8-keepers-tools.md) | 📯 **M8: Keeper's Tools and Settings**: foghorn ring and falloff, settings/pause menu, decibel volume, Graphics Low/High, touch controls |
 | [docs/ocean-and-daylight.md](docs/ocean-and-daylight.md) | 🌊 **Ocean + Daylight**: hand-written Gerstner-wave ocean shader, ships riding the waves, sky, Day/Night presets (Day for now) |
 | [Assets/Scripts/](Assets/Scripts/) | Source laid out exactly like a Unity project: copy it into `<YourProject>/Assets/` |
 | [tools/copy-to-unity.ps1](tools/copy-to-unity.ps1) | Copies `Assets/Scripts` and `docs` into the Unity project (adds and overwrites, never deletes) |
@@ -43,18 +45,18 @@ and guide every ship home before dawn.
 | # | Milestone | Status |
 |---|---|---|
 | M1 | **The Bay at Night**: project setup, lighthouse, sea, fog, rain, aim and focus the beam | ✅ done |
-| M2 | **Ships that Sail**: boat physics, `ICaptain` → `ShipCommand`, harbor goal, lanterns and wakes | 📄 docs + code ready |
+| M2 | **Ships that Sail**: boat physics, `ICaptain` → `ShipCommand`, harbor goal, lanterns and wakes | ✅ done |
 | M2½ | **Ocean + Daylight**: Gerstner waves (GPU + CPU), ships float on them, sky, Day/Night presets | ✅ done |
 | **L1** | **Level 1: Harbor Clearance**: inspect ships (cargo, captain portrait, crew, registry, dock/transit), approve/deny, earn money | ✅ done |
 | L1½ | **Upgrade Shop + realistic 3D ships + Windows PC build** | ✅ done |
-| **L2** | **Level 2: Night Watch**: AI captains see only what your beam lights; rocks, panic, wrecks, nights; title/level select | 📄 docs + code ready |
-| | *Level 2: Night Watch = M3–M7 below (beam, rocks, AI captains, storm)* | |
-| M3 | **Rocks, Reefs and Wrecks**: procedural low-poly rocks, bay layout from a seed, wreck sequence, buoys | ⏳ |
-| M4 | **Seeing in the Dark**: beam-sector "is it lit?" test, ship sensor fan, captain memory, Captain's View panel | ⏳ |
-| M5 | **The Captain's Brain**: steering behaviours (seek, avoid, wander), panic model, unit tests | ⏳ |
-| M6 | **A Night's Shift**: spawner, nights/waves, score, lives, HUD, night summary, main menu | ⏳ |
-| M7 | **The Storm**: Shader Graph water, volumetric beam shader, lightning reveals, wind and current | ⏳ |
-| M8 | **Keeper's Tools and Settings**: foghorn, touch controls, settings, saving with PlayerPrefs | ⏳ |
+| **L2** | **Level 2: Night Watch**: AI captains see only what your beam lights; rocks, panic, wrecks, nights; title/level select | ✅ done |
+| | *Level 2: Night Watch delivered M3–M6 below; M7 adds the storm to it* | |
+| M3 | **Rocks, Reefs and Wrecks**: procedural low-poly rocks, bay layout from a seed, wreck sequence, buoys | ✅ in L2 |
+| M4 | **Seeing in the Dark**: beam-sector "is it lit?" test, ship sensor fan, captain memory, Captain's View panel | ✅ in L2 |
+| M5 | **The Captain's Brain**: steering behaviours (seek, avoid, wander), panic model, unit tests | ✅ in L2 |
+| M6 | **A Night's Shift**: spawner, nights/waves, score, lives, HUD, night summary, main menu | ✅ in L2 |
+| M7 | **The Storm**: nightly weather (rain, current, rougher sea), lightning reveals + thunder, hand-written volumetric beam shader | ✅ done |
+| M8 | **Keeper's Tools and Settings**: foghorn, settings/pause menu (Graphics Low/High, volume, controls), touch focus slider, best-night records | 📄 docs + code ready |
 | M9 | **Sound and Juice**: audio, camera shake, UI animation, accessibility | ⏳ |
 | M10 | **Ship it**: WebGL build, performance pass, publish on itch.io / GitHub Pages | ⏳ |
 

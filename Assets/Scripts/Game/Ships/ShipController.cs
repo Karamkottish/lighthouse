@@ -60,6 +60,10 @@ namespace Lighthouse.Game
         public Vector3 Right { get { Vector3 f = Forward; return new Vector3(f.z, 0f, -f.x); } } // forward rotated +90° (clockwise)
         public float HeadingDeg => rb.rotation.eulerAngles.y;
         public float ForwardSpeed => Vector3.Dot(rb.linearVelocity, Forward);
+        /// <summary>Speed THROUGH the water along the bow (what a ship's log measures). Equals ForwardSpeed without a current.</summary>
+        public float WaterSpeed => Vector3.Dot(rb.linearVelocity - WaterCurrent, Forward);
+        /// <summary>The sea's current right here (M7). Zero unless the storm is running.</summary>
+        static Vector3 WaterCurrent => OceanSurface.Active != null ? OceanSurface.Active.Current : Vector3.zero;
         public float LateralSpeed => Vector3.Dot(rb.linearVelocity, Right);
         /// <summary>Degrees/second, positive = turning to starboard (clockwise seen from above).</summary>
         public float TurnRateDeg => rb.angularVelocity.y * Mathf.Rad2Deg;
@@ -81,29 +85,35 @@ namespace Lighthouse.Game
             if (!IsActive) return;
             float dt = Time.fixedDeltaTime;
 
+            Vector3 current = WaterCurrent;
+            float v = WaterSpeed;   // the rudder and the captain care about speed through the WATER
+
             thinkTimer -= dt;
             if (thinkTimer <= 0f)
             {
                 thinkTimer += thinkInterval;
                 Vector3 p = rb.position;
                 command = Captain != null
-                    ? Captain.Decide(new CaptainContext(Time.fixedTime, thinkInterval, p.x, p.z, HeadingDeg, ForwardSpeed))
+                    ? Captain.Decide(new CaptainContext(Time.fixedTime, thinkInterval, p.x, p.z, HeadingDeg, v))
                     : ShipCommand.Idle;
             }
 
-            float v = ForwardSpeed;
-
             // Formula 2: sail thrust along the bow. Water drag = Rigidbody Linear Damping.
             rb.AddForce(Forward * (command.Throttle * thrust * rb.mass));
+
+            // M7 formula 1: drag acts on velocity RELATIVE TO THE WATER: F = −c·(v − u). Unity's damping already
+            // applies −c·v, so adding +c·u completes it. A ship with no thrust then drifts at exactly the current's speed.
+            if (current.sqrMagnitude > 0f) rb.AddForce(current * (rb.linearDamping * rb.mass));
 
             // Formula 3: yaw rate from rudder and speed. Unity 3D angular velocity is in RADIANS/s,
             // and +Y is clockwise seen from above = starboard, so rudder +1 → positive ω (no minus sign).
             float omegaDeg = ShipMath.TurnRateDeg(command.Rudder, maxTurnRate, v, fullRudderSpeed);
             rb.angularVelocity = new Vector3(0f, omegaDeg * Mathf.Deg2Rad, 0f);
 
-            // Formula 4: the keel resists sideways motion (anisotropic drag).
+            // Formula 4: the keel resists sideways motion THROUGH THE WATER (anisotropic drag). In a current
+            // the ship may still slide sideways over the ground: that is the drift the captain crabs against.
             Vector3 right = Right;
-            float vLat = Vector3.Dot(rb.linearVelocity, right);
+            float vLat = Vector3.Dot(rb.linearVelocity - current, right);
             rb.linearVelocity -= right * (vLat * (1f - ShipMath.KeepFraction(keelGrip, dt)));
         }
 

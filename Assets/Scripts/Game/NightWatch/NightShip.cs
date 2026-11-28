@@ -53,6 +53,10 @@ namespace Lighthouse.Game
             Vector3 p = Ship.Body.position;
             float heading = Ship.HeadingDeg;
 
+            // M7: the captain always feels the current (it's on their instruments, no light needed).
+            Vector3 current = OceanSurface.Active != null ? OceanSurface.Active.Current : Vector3.zero;
+            Brain.SetCurrent(current.x, current.z);
+
             // How close did the hull come to a rock? (close-call bonus)
             foreach (Obstacle o in night.Obstacles)
             {
