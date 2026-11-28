@@ -33,7 +33,17 @@ namespace Lighthouse.EditorTools
             StormDirector storm = M7StormSetupMenu.Build(askToSave);
             if (storm == null) return null;
             Scene scene = SceneManager.GetActiveScene();
-            NightWatchDirector night = storm.GetComponentInParent<NightWatchDirector>();
+            // includeInactive: true. The Level 2 setup leaves "Level 2 - Night Watch" switched OFF (levels start off until
+            // picked on the title screen), and GetComponentInParent skips inactive objects by default, so it returned null.
+            NightWatchDirector night = storm.GetComponentInParent<NightWatchDirector>(true);
+            if (night == null)
+            {
+                Debug.LogError("[Lighthouse] Couldn't find the Night Watch Director above 'Storm'. Run the M7 menu, then this one again.");
+                return null;
+            }
+            // A failed earlier run may have left a stray "Foghorn" at the scene root.
+            foreach (GameObject root in scene.GetRootGameObjects())
+                if (root.name == "Foghorn") Object.DestroyImmediate(root);
 
             // ---- 1. foghorn ring material: palette token calm, ×2.5 for a soft bloom --------------------------
             Material calm = LoadOrCreateMaterial("M_Calm", "Lighthouse/Glow");
