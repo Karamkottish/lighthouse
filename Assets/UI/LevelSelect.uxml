@@ -2,6 +2,7 @@
     <!-- Title + level select, shown on top of the live bay. LevelManager.cs wires the buttons. -->
     <Style src="Clearance.uss" />
     <Style src="NightWatch.uss" />
+    <Style src="Responsive.uss" />
     <ui:VisualElement name="select" class="select-backdrop">
         <ui:Label class="select-title" text="LIGHTHOUSE" />
         <ui:Label class="select-subtitle" text="KEEPER OF THE BAY" />

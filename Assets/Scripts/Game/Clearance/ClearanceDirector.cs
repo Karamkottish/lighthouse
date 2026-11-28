@@ -65,6 +65,8 @@ namespace Lighthouse.Game
         public bool ShiftRunning { get; private set; }
         public float Patience => Settings.PatienceSeconds * Upgrades.PatienceMultiplier;
         public IReadOnlyList<ShipIdentity> Ships => ships;
+        /// <summary>Tutorial: while true, waiting captains don't lose patience (take your time reading).</summary>
+        public bool PatiencePaused { get; set; }
 
         public event Action ShiftStarted;
         public event Action ShiftEnded;
@@ -256,7 +258,7 @@ namespace Lighthouse.Game
                         break;
                     }
                     case ClearanceState.Waiting:
-                        s.WaitTime += dt;
+                        if (!PatiencePaused) s.WaitTime += dt;
                         if (s.WaitTime >= Patience)
                         {
                             DecisionResult r = Ledger.Timeout(s.Profile, Rules);

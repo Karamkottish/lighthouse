@@ -10,6 +10,14 @@
 }
 .menu-button:hover { background-color: rgba(14, 22, 36, 0.95); scale: 1.05 1.05; }
 
+/* Phones held upright only (Responsive.uss switches it on): a gentle tip, tap to dismiss. */
+.rotate-hint {
+    display: none; position: absolute; left: 8px; right: 8px; bottom: 8px;
+    padding: 8px 12px; border-radius: 10px;
+    background-color: rgba(14, 22, 36, 0.92); border-width: 1px; border-color: rgb(127, 227, 255);
+    color: rgb(232, 238, 247); font-size: 14px; white-space: normal; -unity-text-align: middle-center;
+}
+
 .settings-backdrop {
     position: absolute; left: 0; top: 0; right: 0; bottom: 0;
     background-color: rgba(4, 8, 14, 0.6);

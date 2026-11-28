@@ -133,7 +133,9 @@ Easing: smooth-step or ease-out. UI pops take 0.15–0.35 s. The world moves slo
 - Panels: `ui.panel` with a 1 px `ui.border` and a thin `ui.accent` top rule (brass trim). 12 px padding.
 - HUD: night and time-to-dawn top-centre; hull tokens (small lighthouse icons) top-left; score top-right;
   Captain's View panel bottom-right (collapsible); touch controls bottom corners on touch devices only.
-- Canvas Scaler: **Scale With Screen Size**, 1920×1080 reference, Match 0.5.
+- Panel scale: `ResponsiveLayout` (since the phone pass): breakpoints **sm < 640 · md < 1024 · lg < 1600 · xl** logical px; touch targets ≥ 44 px
+  on sm/md; safe-area insets on every document; xl keeps the 1920×1080 design. Highlight colour for tutorials: brass `ui.accent` ring,
+  card top rule `calm`.
 
 ## 7. WebGL performance budget
 

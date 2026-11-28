@@ -28,6 +28,7 @@ and guide every ship home before dawn.
 | [docs/05-level-2-night-watch.md](docs/05-level-2-night-watch.md) | 🌙 **Level 2: Night Watch**: lit-sector test, ray–circle sensors, captain memory, steering behaviours, panic with hysteresis, procedural rocks |
 | [docs/06-m7-the-storm.md](docs/06-m7-the-storm.md) | ⛈ **M7: The Storm**: current and crab angle, Poisson lightning, thunder delay, fractal bolts, the volumetric beam shader |
 | [docs/07-m8-keepers-tools.md](docs/07-m8-keepers-tools.md) | 📯 **M8: Keeper's Tools and Settings**: foghorn ring and falloff, settings/pause menu, decibel volume, Graphics Low/High, touch controls |
+| [docs/08-tutorials-and-phones.md](docs/08-tutorials-and-phones.md) | 📱 **Tutorials + phone layout**: guided Sunlight / Lamplight tutorials, sm · md · lg · xl breakpoints, safe areas, FOV fit for iPhone and Android |
 | [docs/ocean-and-daylight.md](docs/ocean-and-daylight.md) | 🌊 **Ocean + Daylight**: hand-written Gerstner-wave ocean shader, ships riding the waves, sky, Day/Night presets (Day for now) |
 | [Assets/Scripts/](Assets/Scripts/) | Source laid out exactly like a Unity project: copy it into `<YourProject>/Assets/` |
 | [tools/copy-to-unity.ps1](tools/copy-to-unity.ps1) | Copies `Assets/Scripts` and `docs` into the Unity project (adds and overwrites, never deletes) |
@@ -57,6 +58,7 @@ and guide every ship home before dawn.
 | M6 | **A Night's Shift**: spawner, nights/waves, score, lives, HUD, night summary, main menu | ✅ in L2 |
 | M7 | **The Storm**: nightly weather (rain, current, rougher sea), lightning reveals + thunder, hand-written volumetric beam shader | ✅ done |
 | M8 | **Keeper's Tools and Settings**: foghorn, settings/pause menu (Graphics Low/High, volume, controls), touch focus slider, best-night records | 📄 docs + code ready |
+| M8½ | **Tutorials + phone layout**: guided tutorials for both levels; sm / md / lg / xl responsive UI, safe areas, camera FOV fit | 📄 docs + code ready |
 | M9 | **Sound and Juice**: audio, camera shake, UI animation, accessibility | ⏳ |
 | M10 | **Ship it**: WebGL build, performance pass, publish on itch.io / GitHub Pages | ⏳ |
 

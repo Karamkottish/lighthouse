@@ -1,0 +1,28 @@
+/* Tutorial coach card + highlight ring (docs/08). Brass = "look here", like the rest of the keeper's logbook UI. */
+
+/* Large screens: centred below the HUD, in the gap between the bulletin (left) and the dossier (right). */
+.tutorial-card {
+    position: absolute; top: 76px; left: 50%; width: 540px;
+    translate: -50% 0;
+    border-top-color: rgb(127, 227, 255);
+    opacity: 0; transition-property: opacity, translate; transition-duration: 0.25s;
+}
+.tutorial-card--pop { opacity: 1; }
+.tutorial-kicker { font-size: 12px; letter-spacing: 3px; -unity-font-style: bold; color: rgb(127, 227, 255); }
+.tutorial-title { font-size: 24px; -unity-font-style: bold; color: rgb(255, 227, 163); margin-top: 4px; white-space: normal; }
+.tutorial-body { font-size: 17px; white-space: normal; color: rgb(232, 238, 247); margin-top: 6px; }
+.tutorial-waiting { font-size: 13px; letter-spacing: 1px; color: rgb(143, 160, 184); -unity-font-style: italic; margin-top: 8px; }
+
+/* Progress bar for "measured" steps (swing the beam 60°, focus 20°, light the ship 1.5 s). */
+.tutorial-progress { height: 6px; margin-top: 10px; border-radius: 3px; background-color: rgba(255, 255, 255, 0.08); }
+.tutorial-progress-fill { height: 6px; width: 0; border-radius: 3px; background-color: rgb(127, 227, 255); }
+
+.tutorial-buttons { flex-direction: row; justify-content: flex-end; margin-top: 12px; }
+.tutorial-buttons .btn { flex-grow: 0; height: 44px; font-size: 16px; padding: 0 18px; margin: 0 0 0 8px; }
+
+/* The highlight: a brass outline that pulses (scale set from code). Never catches the pointer. */
+.tutorial-ring {
+    position: absolute;
+    border-width: 4px; border-color: rgb(255, 200, 97);
+    background-color: rgba(255, 200, 97, 0.08);
+}

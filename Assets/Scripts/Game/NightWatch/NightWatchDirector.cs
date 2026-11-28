@@ -69,6 +69,13 @@ namespace Lighthouse.Game
         public event Action<bool> NightEnded;                 // true = survived the night
         public event Action<NightShip, int> ShipSaved;         // reward
         public event Action<NightShip> ShipWrecked;
+        /// <summary>A captain noticed a rock in the light (the tutorial listens).</summary>
+        public event Action<int> RockNoticed;
+
+        /// <summary>Tutorial: no ships spawn while true (learn to aim and focus first).</summary>
+        public bool HoldSpawns { get; set; }
+        /// <summary>Tutorial: ships spawned while true panic half as fast in the dark.</summary>
+        public bool Gentle { get; set; }
 
         void Awake()
         {
@@ -141,8 +148,8 @@ namespace Lighthouse.Game
                 }
             }
 
-            spawnTimer -= Time.deltaTime;
-            if (Spawned < Settings.ShipCount && CountSailing() < Settings.MaxAtOnce && spawnTimer <= 0f)
+            if (!HoldSpawns) spawnTimer -= Time.deltaTime;
+            if (!HoldSpawns && Spawned < Settings.ShipCount && CountSailing() < Settings.MaxAtOnce && spawnTimer <= 0f)
             {
                 spawnTimer = Settings.SpawnInterval;
                 Spawn();
@@ -181,6 +188,7 @@ namespace Lighthouse.Game
             var night = ship.gameObject.AddComponent<NightShip>();
             var type = (ShipType)rng.Next(ShipTypeInfo.Count);
             night.Init(type, seed, shipMaterials, rx, rz);
+            if (Gentle) night.Brain.Panic.RiseInDark *= 0.5f;
             ship.name = $"{ShipTypeInfo.Get(type).DisplayName} {Spawned + 1}";
             night.Wrecked += OnWrecked;
             ship.Docked += OnDocked;
@@ -233,6 +241,7 @@ namespace Lighthouse.Game
         public void NotifyRockSeen(int id)
         {
             if (rockField != null) rockField.Glint(id);
+            RockNoticed?.Invoke(id);
         }
 
         /// <summary>Wreck effect: dark debris and white spray (a small burst particle system, destroyed after).</summary>

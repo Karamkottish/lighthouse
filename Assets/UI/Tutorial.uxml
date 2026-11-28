@@ -1,0 +1,24 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <!-- Guided tutorials (docs/08). TutorialRunner.cs fills the card and moves the highlight ring. -->
+    <Style src="Clearance.uss" />
+    <Style src="Tutorial.uss" />
+    <Style src="Responsive.uss" />
+    <ui:VisualElement name="tutorial-root" class="layer" picking-mode="Ignore">
+        <!-- Pulsing ring around whatever the step talks about (a ship, a button, a panel). Never blocks clicks. -->
+        <ui:VisualElement name="tutorial-ring" class="tutorial-ring hidden" picking-mode="Ignore" />
+
+        <ui:VisualElement name="tutorial-card" class="card tutorial-card hidden">
+            <ui:Label name="tutorial-kicker" class="tutorial-kicker" text="TUTORIAL · 1 / 7" />
+            <ui:Label name="tutorial-title" class="tutorial-title" text="" />
+            <ui:Label name="tutorial-body" class="tutorial-body" text="" />
+            <ui:VisualElement name="tutorial-progress" class="tutorial-progress hidden" picking-mode="Ignore">
+                <ui:VisualElement name="tutorial-progress-fill" class="tutorial-progress-fill" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="tutorial-waiting" class="tutorial-waiting" text="Do it to continue" />
+            <ui:VisualElement class="tutorial-buttons">
+                <ui:Button name="tutorial-skip" class="btn btn--quiet" text="Skip tutorial" />
+                <ui:Button name="tutorial-next" class="btn btn--approve" text="Next" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

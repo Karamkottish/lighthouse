@@ -15,7 +15,9 @@ namespace Lighthouse.Game
     public sealed class SettingsMenu : MonoBehaviour
     {
         VisualElement root, panel;
-        Button menuButton, closeButton, gfxHigh, gfxLow, touchAuto, touchOn, touchOff, resetButton;
+        Button menuButton, closeButton, gfxHigh, gfxLow, touchAuto, touchOn, touchOff, resetButton, replayButton;
+        Label rotateHint;
+        float rotateHintUntil = -1f;
         Slider volume, turn;
         Toggle invertScroll;
         Label gfxNote, volumeNote, turnNote;
@@ -37,6 +39,8 @@ namespace Lighthouse.Game
             touchOn = root.Q<Button>("touch-on");
             touchOff = root.Q<Button>("touch-off");
             resetButton = root.Q<Button>("reset-progress");
+            replayButton = root.Q<Button>("replay-tutorials");
+            rotateHint = root.Q<Label>("rotate-hint");
             volume = root.Q<Slider>("volume");
             turn = root.Q<Slider>("turn");
             invertScroll = root.Q<Toggle>("invert-scroll");
@@ -55,6 +59,9 @@ namespace Lighthouse.Game
             touchOn.clicked += () => Change(s => s.TouchControls = GameSettings.TouchControlsMode.Always);
             touchOff.clicked += () => Change(s => s.TouchControls = GameSettings.TouchControlsMode.Never);
             resetButton.clicked += OnReset;
+            if (replayButton != null) replayButton.clicked += OnReplayTutorials;
+            // Phones held upright: the tip shows for 12 s (Responsive.uss decides WHEN it may show), or until tapped.
+            rotateHint?.RegisterCallback<ClickEvent>(_ => HideRotateHint());
             volume.RegisterValueChangedCallback(e => Change(s => s.Volume01 = e.newValue));
             turn.RegisterValueChangedCallback(e => Change(s => s.TurnSpeed = e.newValue));
             invertScroll.RegisterValueChangedCallback(e => Change(s => s.InvertScroll = e.newValue));
@@ -84,6 +91,10 @@ namespace Lighthouse.Game
                 if (IsOpen) Close();
                 else if (!UpgradeShopUI.AnyOpen && UpgradeShopUI.LastClosedFrame != Time.frameCount) Open();
             }
+
+            if (rotateHint != null && rotateHintUntil < 0f && rotateHint.resolvedStyle.display == DisplayStyle.Flex)
+                rotateHintUntil = Time.unscaledTime + 12f;
+            if (rotateHintUntil > 0f && Time.unscaledTime > rotateHintUntil) HideRotateHint();
 
             if (resetArmedUntil > 0f && Time.unscaledTime > resetArmedUntil)
             {
@@ -145,6 +156,19 @@ namespace Lighthouse.Game
             turn.SetValueWithoutNotify(s.TurnSpeed);
             turnNote.text = $"Beam turn speed ×{s.TurnSpeed:0.00}";
             invertScroll.SetValueWithoutNotify(s.InvertScroll);
+        }
+
+        void HideRotateHint()
+        {
+            if (rotateHint != null) rotateHint.style.display = DisplayStyle.None;   // inline style beats the stylesheet
+            rotateHintUntil = float.MaxValue;
+        }
+
+        void OnReplayTutorials()
+        {
+            if (TutorialRunner.Instance != null) TutorialRunner.Instance.Replay();
+            replayButton.text = "Tutorials will play again (now, or when you start a level)";
+            Close();
         }
 
         void OnReset()

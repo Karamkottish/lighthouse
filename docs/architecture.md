@@ -45,6 +45,11 @@
 
 | M8 | `FoghornModel`, `PanicModel.Calm`, `GameSettings` (+ decibel volume) | `FoghornController`, `GameSettingsService` (+ `UiPointer`), `QualityApplier`, `SettingsMenu`; global shader keyword `LIGHTHOUSE_LOW_QUALITY`; editor: `M8ToolsSetupMenu` |
 
+| M8½ | `TutorialStep`, `TutorialScripts`, `TutorialProgress` | `TutorialRunner`, `ResponsiveLayout` (breakpoint classes + UI scale + safe area), `CameraFit`; `Responsive.uss`; editor: `TutorialAndPhoneSetupMenu` |
+
+**Responsive UI without @media:** `ResponsiveLayout` measures the screen in logical px and adds `bp-sm/md/lg/xl`, `is-portrait`,
+`is-short` to every document root; `Responsive.uss` (included by every UXML) rearranges with descendant selectors.
+
 **Settings are a tiny global store:** `GameSettingsService.Current` (lazy-loaded from PlayerPrefs) + `Save()` + a `Changed` event.
 Readers (`LighthouseBeam`, `QualityApplier`, `NightWatchUI`) never hold their own copy, so they can't disagree.
 

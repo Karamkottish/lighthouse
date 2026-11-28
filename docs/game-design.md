@@ -12,6 +12,10 @@ by night your beam is the only thing the captains can see by.
 | — | **Upgrade Shop** (any time; pauses the game) | 6 upgrades: extra buoys, container cranes (+fees), captains' lounge (+patience), records terminal (license day counter), coast guard cutter (halves fines), Fresnel lens (+light budget for Level 2). Each one is built visibly in the harbor. | 📄 built: [04-upgrade-shop-and-realistic-ships.md](04-upgrade-shop-and-realistic-ships.md) |
 | **2** | **Night Watch** (night) | The original plan below: aim and focus the beam so AI captains can see rocks; panic in the dark; nights and hull tokens. A title screen picks Day / Night. | 📄 built: [05-level-2-night-watch.md](05-level-2-night-watch.md) |
 
+**First-time help:** each level starts with a guided tutorial (Sunlight for Level 1, Lamplight for Level 2) that waits for the player
+to do each step; replay from MENU. The UI adapts to phones (sm/md), tablets and laptops (lg) and desktops (xl): see
+[08-tutorials-and-phones.md](08-tutorials-and-phones.md).
+
 The rest of this document describes **Level 2 (Night Watch)**; Level 1's rules and money are in its own doc.
 
 ## Fantasy and tone

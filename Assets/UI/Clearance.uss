@@ -27,7 +27,7 @@
 .field--big { font-size: 20px; -unity-font-style: bold; }
 
 /* ---- top bar ---- */
-.hud { position: absolute; top: 14px; left: 0; right: 0; flex-direction: row; justify-content: center; }
+.hud { position: absolute; top: 14px; left: 0; right: 0; flex-direction: row; flex-wrap: wrap; justify-content: center; }
 .pill {
     background-color: rgba(14, 22, 36, 0.88);
     border-radius: 18px;
@@ -44,6 +44,7 @@
 .date { font-size: 18px; -unity-font-style: bold; margin-top: 6px; }
 .briefing { font-size: 15px; white-space: normal; color: rgb(255, 227, 163); margin-top: 6px; -unity-font-style: italic; }
 .rules { flex-direction: column; }
+.bulletin-scroll { flex-shrink: 1; }
 .rule { font-size: 15px; white-space: normal; margin-bottom: 4px; padding-left: 10px; border-left-width: 3px; border-left-color: rgb(61, 255, 154); }
 .rule--notice { border-left-color: rgb(255, 90, 54); color: rgb(255, 210, 190); -unity-font-style: bold; }
 .guide-row { font-size: 13px; white-space: normal; color: rgb(190, 202, 218); margin-bottom: 3px; }

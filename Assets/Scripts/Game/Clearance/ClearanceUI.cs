@@ -29,8 +29,15 @@ namespace Lighthouse.Game
         readonly Dictionary<ShipIdentity, Label> markers = new Dictionary<ShipIdentity, Label>();
         readonly List<ShipIdentity> scratch = new List<ShipIdentity>();
         ShipIdentity selected;
+        Button bulletinButton;
+        VisualElement bulletin;
         float toastUntil;
         int shownMoney;
+
+        /// <summary>Raised when the player opens a ship's papers (the tutorial listens).</summary>
+        public event System.Action<ShipIdentity> DossierOpened;
+        public bool IsDossierOpen => selected != null;
+        public ShipIdentity Selected => selected;
 
         void OnEnable()
         {
@@ -76,6 +83,11 @@ namespace Lighthouse.Game
             closeButton = root.Q<Button>("close-button");
             summaryButton = root.Q<Button>("summary-button");
 
+            // Phones (sm / md): the bulletin is a drawer opened from the HUD (Responsive.uss hides it until then).
+            bulletin = root.Q("bulletin");
+            bulletinButton = root.Q<Button>("bulletin-button");
+            if (bulletinButton != null) bulletinButton.clicked += ToggleBulletin;
+
             Button levels = root.Q<Button>("switch-button");
             if (levels != null) levels.clicked += LevelManager.ReturnToLevelSelect;
 
@@ -99,6 +111,7 @@ namespace Lighthouse.Game
             if (denyButton != null) denyButton.clicked -= Deny;
             if (closeButton != null) closeButton.clicked -= CloseDossier;
             if (summaryButton != null) summaryButton.clicked -= OnSummaryButton;
+            if (bulletinButton != null) bulletinButton.clicked -= ToggleBulletin;
             if (director != null)
             {
                 director.ShiftStarted -= OnShiftStarted;
@@ -236,6 +249,17 @@ namespace Lighthouse.Game
             Fill(ship);
             dossier.RemoveFromClassList("hidden");
             hint.AddToClassList("hidden");
+            ShowBulletin(false);              // on a phone, the papers need the screen
+            DossierOpened?.Invoke(ship);
+        }
+
+        void ToggleBulletin() => ShowBulletin(bulletin != null && !bulletin.ClassListContains("bulletin--open"));
+
+        /// <summary>Open or close the bulletin drawer (phones). On large screens the bulletin is always visible.</summary>
+        public void ShowBulletin(bool open)
+        {
+            bulletin?.EnableInClassList("bulletin--open", open);
+            bulletinButton?.EnableInClassList("pill--active", open);
         }
 
         void Fill(ShipIdentity s)

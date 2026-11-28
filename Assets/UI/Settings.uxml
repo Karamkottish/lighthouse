@@ -2,8 +2,10 @@
     <!-- M8 settings / pause menu. Always on top (its UIDocument has a higher sorting order). SettingsMenu.cs wires it. -->
     <Style src="Clearance.uss" />
     <Style src="Settings.uss" />
+    <Style src="Responsive.uss" />
     <ui:VisualElement name="settings-root" class="layer" picking-mode="Ignore">
         <ui:Button name="menu-button" class="menu-button" text="MENU" />
+        <ui:Label name="rotate-hint" class="rotate-hint" text="Tip: turn your phone sideways for a wider view of the bay. (Tap to hide.)" />
 
         <ui:VisualElement name="settings" class="settings-backdrop hidden">
             <ui:VisualElement class="card settings-card">
@@ -36,6 +38,8 @@
                     <ui:Label class="settings-section" text="CONTROLS" />
                     <ui:Label class="settings-help" text="Aim the beam: mouse · A / D · left stick · drag on the sea&#10;Focus (narrow = far, wide = near): scroll · W / S · triggers · slider&#10;Foghorn (Level 2): Space · gamepad A · HORN button&#10;Pause / this menu: Esc · gamepad Start · MENU" />
 
+                    <ui:Label class="settings-section" text="HELP" />
+                    <ui:Button name="replay-tutorials" class="btn btn--quiet" text="Replay the tutorials" />
                     <ui:Button name="reset-progress" class="btn btn--quiet settings-reset" text="Reset all progress" />
                 </ui:ScrollView>
                 <ui:Button name="settings-close" class="btn btn--approve settings-resume" text="Resume" />

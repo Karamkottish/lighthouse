@@ -1,0 +1,111 @@
+/* Responsive layout (docs/08). USS has no @media, so ResponsiveLayout.cs puts these classes on every document root
+   (like Tailwind/Bootstrap breakpoints on <html>):
+     .bp-sm  < 640 logical px   phones held upright           (layout ≈ 410–495 units wide)
+     .bp-md  640–1023           phones sideways, small tablets (≈ 800–1280 wide, often only ~490 tall → also .is-short)
+     .bp-lg  1024–1599          tablets sideways, laptops      (≈ 1230–1920 wide)
+     .bp-xl  ≥ 1600             desktops (the original 1920×1080 design: no overrides needed)
+     .is-portrait / .is-landscape, .is-short (layout under 720 units tall)
+   Included by every UXML after its own style sheets, so these rules win where they overlap. */
+
+.compact-only { display: none; }
+.bp-sm .compact-only, .bp-md .compact-only { display: flex; }
+
+/* ===================== HUD row (every level) ===================== */
+.bp-sm .hud { top: 6px; left: 6px; right: 70px; justify-content: flex-start; }
+.bp-sm .pill { font-size: 14px; padding: 5px 10px; margin: 2px; border-radius: 14px; }
+.bp-sm .pill--storm { display: none; }                     /* the night-start toast already tells you the weather */
+.bp-md .hud, .bp-lg .hud { left: 8px; right: 104px; }      /* keep clear of the MENU button */
+.bp-md .pill { font-size: 15px; padding: 5px 12px; margin: 2px 3px; }
+.bp-sm .hint, .bp-md .hint { display: none; }              /* the tutorial teaches it on small screens */
+
+/* ===================== Level 1: bulletin becomes a drawer, dossier a bottom sheet ===================== */
+.bp-sm .bulletin, .bp-md .bulletin { display: none; }
+.bp-sm .bulletin--open, .bp-md .bulletin--open { display: flex; }
+/* sm: a bottom sheet like the dossier (the top stays free for the HUD and the tutorial card) */
+.bp-sm .bulletin--open {
+    left: 0; right: 0; bottom: 0; top: auto; width: auto; height: 64%; max-height: none;
+    border-bottom-left-radius: 0; border-bottom-right-radius: 0;
+}
+/* md: on the right, where the dossier would be (the tutorial card lives on the left) */
+.bp-md .bulletin--open { left: auto; right: 8px; top: 48px; bottom: 6px; width: 54%; max-height: none; }
+/* lg: everything a little narrower so the tutorial card fits between bulletin and dossier */
+.bp-lg .bulletin { width: 340px; }
+.bp-lg .dossier { width: 460px; }
+.pill--active { background-color: rgb(255, 200, 97); color: rgb(14, 22, 36); }
+
+.bp-sm .dossier {
+    left: 0; right: 0; bottom: 0; top: auto; width: auto; height: 66%;
+    padding: 12px 14px; border-bottom-left-radius: 0; border-bottom-right-radius: 0;
+}
+.bp-md .dossier { right: 8px; top: 48px; bottom: 6px; width: 54%; padding: 12px; }
+.bp-sm .portrait, .bp-md .portrait { width: 84px; height: 84px; border-radius: 42px; }
+.bp-sm .ship-name, .bp-md .ship-name { font-size: 22px; margin-top: 4px; }
+.bp-sm .captain-name { font-size: 18px; }
+.bp-sm .field, .bp-md .field { font-size: 15px; }
+.bp-sm .field--big { font-size: 17px; }
+.bp-sm .request, .bp-md .request { font-size: 16px; padding: 6px 10px; }
+.bp-sm .btn { height: 52px; font-size: 18px; letter-spacing: 1px; }
+.bp-md .btn { height: 48px; font-size: 17px; }
+.bp-sm .marker { width: 44px; height: 44px; border-radius: 22px; }   /* ≥ 44 px: a comfortable finger target */
+
+/* ===================== feedback ===================== */
+.bp-sm .toast { left: 8px; right: 8px; bottom: 10px; font-size: 15px; padding: 10px; }
+.bp-md .toast { left: 18%; right: 18%; bottom: 8px; font-size: 16px; padding: 10px; }
+.bp-sm .toast--night { bottom: 132px; }                    /* above the horn and slider */
+.bp-md .toast--night { right: 34%; left: 8px; }
+
+.bp-sm .summary { left: 8px; right: 8px; top: 10%; }
+.bp-md .summary { left: 20%; right: 20%; top: 3%; padding: 12px; }
+.bp-sm .summary-body, .bp-md .summary-body { font-size: 16px; margin: 8px 0 10px 0; }
+.is-short .summary .btn { height: 42px; }
+
+/* ===================== upgrade shop ===================== */
+.bp-sm .shop, .bp-md .shop { width: 96%; max-height: 94%; padding: 12px; }
+.bp-lg .shop { width: 92%; }
+.bp-sm .upgrade-card { width: 100%; }
+.bp-sm .shop-title { font-size: 15px; letter-spacing: 1px; }
+.bp-sm .shop-money { font-size: 20px; }
+.bp-sm .buy { width: 92px; }
+.bp-sm .upgrade-icon { width: 44px; height: 44px; border-radius: 22px; }
+
+/* ===================== Level 2: keeper's tools ===================== */
+.bp-sm .tools { right: 8px; bottom: 8px; }
+.bp-sm .horn-button { width: 128px; height: 58px; font-size: 19px; }
+.bp-sm .focus-slider { width: 190px; }
+.bp-md .focus-slider { width: 240px; }
+.bp-sm .horn-key, .bp-md .horn-key { display: none; }      /* no Space bar on a phone */
+
+/* ===================== title / level select ===================== */
+.bp-sm .select-row { flex-direction: column; align-items: stretch; width: 94%; }
+.bp-sm .level-card { width: auto; margin: 6px 0; padding: 14px; }
+.bp-sm .select-title { font-size: 40px; letter-spacing: 10px; }
+.bp-sm .select-subtitle { font-size: 14px; margin-bottom: 12px; }
+.bp-sm .level-name { font-size: 22px; }
+.bp-sm .level-desc { font-size: 14px; }
+.bp-md .level-card { width: 44%; margin: 0 8px; padding: 14px; }
+.is-short .select-title { font-size: 34px; letter-spacing: 10px; }
+.is-short .select-subtitle { display: none; }
+.is-short .select-money { margin-top: 8px; font-size: 18px; }
+.is-short .level-desc { font-size: 13px; margin-bottom: 6px; }
+
+/* ===================== settings ===================== */
+.bp-sm .settings-card, .bp-md .settings-card { width: 94%; max-height: 94%; padding: 14px; }
+.bp-sm .menu-button { top: 6px; right: 6px; font-size: 14px; padding: 6px 12px; }
+.bp-md .menu-button { top: 6px; right: 8px; }
+.is-short .settings-title { font-size: 22px; margin-bottom: 4px; }
+
+/* ===================== tutorial card ===================== */
+.bp-sm .tutorial-card { left: 8px; right: 8px; width: auto; translate: 0 0; top: 88px; padding: 12px; }
+.bp-md .tutorial-card { left: 8px; width: 42%; translate: 0 0; top: 48px; padding: 12px; }
+.bp-lg .tutorial-card { left: 372px; right: 492px; width: auto; max-width: 560px; translate: 0 0; }
+.bp-sm .tutorial-title, .bp-md .tutorial-title { font-size: 19px; }
+.bp-sm .tutorial-body, .bp-md .tutorial-body { font-size: 15px; }
+.bp-sm .tutorial-buttons .btn, .bp-md .tutorial-buttons .btn { height: 44px; font-size: 16px; }
+
+/* ===================== short screens (phones sideways) ===================== */
+.is-short .hud { top: 4px; }
+.is-short .card-title { font-size: 18px; }
+.is-short .section-title { margin-top: 8px; }
+
+/* ===================== "turn your phone" tip (settings document) ===================== */
+.bp-sm.is-portrait .rotate-hint { display: flex; }

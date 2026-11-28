@@ -2,6 +2,7 @@
     <!-- Level 1 "Harbor Clearance" UI. Think of this file as HTML, Clearance.uss as CSS,
          and ClearanceUI.cs as the JavaScript that fills it in and handles clicks. -->
     <Style src="Clearance.uss" />
+    <Style src="Responsive.uss" />
     <ui:VisualElement name="root" class="root" picking-mode="Ignore">
 
         <!-- Floating "!" markers above ships (positioned every frame from 3D → screen). -->
@@ -10,6 +11,7 @@
         <!-- Top bar -->
         <ui:VisualElement class="hud" picking-mode="Ignore">
             <ui:Label name="shift-label" class="pill" text="LEVEL 1 · SHIFT 1" />
+            <ui:Button name="bulletin-button" class="pill pill--ghost-l1 compact-only" text="BULLETIN" />
             <ui:Label name="money-label" class="pill pill--money" text="$0" />
             <ui:Label name="progress-label" class="pill" text="0 / 6 ships" />
             <ui:Button name="shop-button" class="pill pill--button" text="UPGRADE SHOP" />
@@ -21,10 +23,12 @@
             <ui:Label class="card-title" text="HARBOR BULLETIN" />
             <ui:Label name="date-label" class="date" text="Today: 14 Mar 2031" />
             <ui:Label name="briefing-label" class="briefing" text="" />
-            <ui:Label class="section-title" text="RULES IN FORCE" />
-            <ui:VisualElement name="rules-list" class="rules" />
-            <ui:Label name="guide-title" class="section-title" text="CARGO GUIDE (what each type may carry)" />
-            <ui:VisualElement name="cargo-guide" class="rules" />
+            <ui:ScrollView name="bulletin-scroll" class="bulletin-scroll">
+                <ui:Label class="section-title" text="RULES IN FORCE" />
+                <ui:VisualElement name="rules-list" class="rules" />
+                <ui:Label name="guide-title" class="section-title" text="CARGO GUIDE (what each type may carry)" />
+                <ui:VisualElement name="cargo-guide" class="rules" />
+            </ui:ScrollView>
         </ui:VisualElement>
 
         <!-- Right: the selected ship's papers -->

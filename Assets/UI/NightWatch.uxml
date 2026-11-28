@@ -2,6 +2,7 @@
     <!-- Level 2 "Night Watch" UI. Shares the card/button look from Clearance.uss; night-specific bits in NightWatch.uss. -->
     <Style src="Clearance.uss" />
     <Style src="NightWatch.uss" />
+    <Style src="Responsive.uss" />
     <ui:VisualElement name="root" class="root" picking-mode="Ignore">
         <ui:VisualElement name="markers" class="layer" picking-mode="Ignore" />
 
@@ -16,7 +17,7 @@
         </ui:VisualElement>
 
         <ui:Label name="hint" class="hint" text="Ships only see what your beam lights. Keep each ship and the rocks ahead of it in the light. Mouse = aim, scroll = narrow (far) / wide (near), Space = foghorn (calms the crews it reaches)." />
-        <ui:Label name="toast" class="card toast hidden" text="" />
+        <ui:Label name="toast" class="card toast toast--night hidden" text="" />
 
         <!-- M8 keeper's tools (bottom-right): focus slider for touch screens, and the foghorn with its recharge bar. -->
         <ui:VisualElement class="tools" picking-mode="Ignore">
