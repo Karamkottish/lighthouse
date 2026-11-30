@@ -52,8 +52,9 @@ namespace Lighthouse.Game
             if (quitButton != null)
             {
                 quitButton.clicked += Quit;
-#if UNITY_WEBGL && !UNITY_EDITOR
-                quitButton.AddToClassList("hidden");   // browsers can't "quit"; just close the tab
+#if (UNITY_WEBGL || UNITY_IOS || UNITY_ANDROID) && !UNITY_EDITOR
+                // Browsers can't quit (close the tab); Apple rejects apps with quit buttons; on Android the MENU has "Quit".
+                quitButton.AddToClassList("hidden");
 #endif
             }
             if (Backend != null) Backend.UpgradeBought += OnUpgradeBought;

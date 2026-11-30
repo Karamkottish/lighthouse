@@ -21,7 +21,7 @@ namespace Lighthouse.EditorTools
         public const string Version = "1.0.0";
         const string WebOutput = "Builds/Web";
         const string WebZip = "Builds/Lighthouse-Web.zip";
-        const string IconPath = "Assets/Generated/AppIcon.png";
+        public const string IconPath = "Assets/Generated/AppIcon.png";
 
         [MenuItem("Lighthouse/M10 · 1. Player settings + icon", priority = 150)]
         public static void PreparePlayer()
@@ -33,25 +33,7 @@ namespace Lighthouse.EditorTools
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
 
             // ---- the icon: painted by Core.AppIcon (signed distance functions), saved as a PNG asset ----
-            SetupUtil.EnsureFolder("Assets", "Generated");
-            const int size = 1024;
-            float[] rgba = AppIcon.Paint(size);
-            var colors = new Color[size * size];
-            for (int i = 0; i < colors.Length; i++) colors[i] = new Color(rgba[i * 4], rgba[i * 4 + 1], rgba[i * 4 + 2], rgba[i * 4 + 3]);
-            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
-            tex.SetPixels(colors);
-            tex.Apply();
-            File.WriteAllBytes(IconPath, tex.EncodeToPNG());
-            Object.DestroyImmediate(tex);
-            AssetDatabase.ImportAsset(IconPath, ImportAssetOptions.ForceUpdate);
-            if (AssetImporter.GetAtPath(IconPath) is TextureImporter importer)
-            {
-                importer.alphaIsTransparency = true;
-                importer.mipmapEnabled = false;
-                importer.npotScale = TextureImporterNPOTScale.None;
-                importer.SaveAndReimport();
-            }
-            var icon = AssetDatabase.LoadAssetAtPath<Texture2D>(IconPath);
+            Texture2D icon = SaveIcon(IconPath, AppIcon.Paint(1024), 1024);
             PlayerSettings.SetIcons(NamedBuildTarget.Unknown, new[] { icon }, IconKind.Any);   // default icon for every platform
 
             // ---- web settings ----
@@ -93,6 +75,28 @@ namespace Lighthouse.EditorTools
             Debug.Log($"[Lighthouse] Web zip for itch.io: {WebZip} ({zipBytes / (1024f * 1024f):0.0} MB). " +
                       "Test locally: docs/10, section 2. Publish to GitHub Pages: tools/publish-web.ps1.");
             EditorUtility.RevealInFinder(WebZip);
+        }
+
+        /// <summary>Writes painted RGBA pixels (Core.AppIcon) to a PNG asset and imports it as an uncompressed-looking icon texture.</summary>
+        public static Texture2D SaveIcon(string path, float[] rgba, int size)
+        {
+            SetupUtil.EnsureFolder("Assets", "Generated");
+            var colors = new Color[size * size];
+            for (int i = 0; i < colors.Length; i++) colors[i] = new Color(rgba[i * 4], rgba[i * 4 + 1], rgba[i * 4 + 2], rgba[i * 4 + 3]);
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            tex.SetPixels(colors);
+            tex.Apply();
+            File.WriteAllBytes(path, tex.EncodeToPNG());
+            Object.DestroyImmediate(tex);
+            AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
+            if (AssetImporter.GetAtPath(path) is TextureImporter importer)
+            {
+                importer.alphaIsTransparency = true;
+                importer.mipmapEnabled = false;
+                importer.npotScale = TextureImporterNPOTScale.None;
+                importer.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
         }
 
         /// <summary>Logs the result of a build. Returns true on success.</summary>

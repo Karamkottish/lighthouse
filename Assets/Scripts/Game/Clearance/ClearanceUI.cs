@@ -34,6 +34,8 @@ namespace Lighthouse.Game
         float toastUntil;
         int shownMoney;
         int lastMoney = int.MinValue;
+        int lastProgress = -1;
+        int lastShownMoney = int.MinValue;
 
         /// <summary>Raised when the player opens a ship's papers (the tutorial listens).</summary>
         public event System.Action<ShipIdentity> DossierOpened;
@@ -225,8 +227,18 @@ namespace Lighthouse.Game
             }
             // Count the displayed money towards the real value: a small "ticking" animation.
             shownMoney = (int)Mathf.MoveTowards(shownMoney, money, Mathf.Max(4f, Mathf.Abs(money - shownMoney) * 6f * Time.unscaledDeltaTime));
-            moneyLabel.text = $"${shownMoney:N0}";
-            progressLabel.text = $"{director.Processed} / {director.Settings.ShipCount} ships";
+            // M11: only rebuild strings when the numbers change (no garbage every frame).
+            if (shownMoney != lastShownMoney)
+            {
+                lastShownMoney = shownMoney;
+                moneyLabel.text = $"${shownMoney:N0}";
+            }
+            int progressKey = director.Processed * 1000 + director.Settings.ShipCount;
+            if (progressKey != lastProgress)
+            {
+                lastProgress = progressKey;
+                progressLabel.text = $"{director.Processed} / {director.Settings.ShipCount} ships";
+            }
         }
 
         void UpdateDossierTimer()

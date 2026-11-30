@@ -51,6 +51,11 @@
 
 | M10 | `AppIcon` (SDF-painted icon) | FPS overlay in `SettingsMenu`; web page template `Assets/WebGLTemplates/Lighthouse`; editor: `ShipItMenu` (player settings, web build + zip), `BuildMenu` (Windows + zip); `tools/publish-web.ps1` (gh-pages) |
 
+| M11 | `AppIcon` styles (square / adaptive layers) + `PaintFeatureGraphic` | `PerformanceGovernor` (frame rate per platform, adaptive render scale); editor: `MobileStoreMenu` (Android .aab / test .apk / iOS export), `IosPostProcess` (`#if UNITY_IOS`); `Assets/Plugins/iOS/PrivacyInfo.xcprivacy` |
+
+**Platform code is guarded:** anything that needs the Android or iOS module (`UnityEditor.Android`, `UnityEditor.iOS.Xcode`, `Handheld`) sits in
+`#if UNITY_ANDROID` / `#if UNITY_IOS`, so the project compiles with only the Web and Windows modules installed.
+
 **Audio and juice are observers:** `AudioDirector` and `JuiceDirector` only subscribe to events the game already raises
 (`Sounded`, `Thundered`, `ShipSaved`, `ShipWrecked`, `ShipArrived`, `Decided`, UI clicks). Remove them and the game still plays.
 

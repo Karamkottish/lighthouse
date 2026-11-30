@@ -50,6 +50,7 @@
 .settings-help { font-size: 14px; color: rgb(190, 202, 218); white-space: normal; }
 .settings-reset { margin-top: 16px; }
 .settings-resume { flex-grow: 0; margin: 14px 0 0 0; }
+.settings-quit { flex-grow: 0; margin: 6px 0 0 0; height: 40px; }
 
 /* Segmented control: a row of buttons where one is "on" (brass), like radio buttons. */
 .seg-row { flex-direction: row; }

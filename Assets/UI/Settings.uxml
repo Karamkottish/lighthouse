@@ -22,6 +22,8 @@
                         <ui:Button name="gfx-low" class="seg" text="LOW" />
                     </ui:VisualElement>
                     <ui:Label name="gfx-note" class="settings-note" text="" />
+                    <ui:Toggle name="auto-quality" class="settings-toggle" label="Automatic quality (lowers resolution or graphics if the game runs slow)" />
+                    <ui:Toggle name="battery-saver" class="settings-toggle" label="Battery saver (30 FPS)" />
                     <ui:Toggle name="show-fps" class="settings-toggle" label="Show FPS and frame time (F3)" />
 
                     <ui:Label class="settings-section" text="SOUND" />
@@ -43,6 +45,7 @@
                         <ui:Button name="text-115" class="seg" text="115%" />
                         <ui:Button name="text-130" class="seg" text="130%" />
                     </ui:VisualElement>
+                    <ui:Toggle name="vibration" class="settings-toggle" label="Vibration on phones (when a ship is wrecked)" />
                     <ui:Toggle name="reduce-motion" class="settings-toggle" label="Reduce motion and flashing (no camera shake, softer lightning)" />
 
                     <ui:Label class="settings-section" text="TOUCH CONTROLS (FOCUS SLIDER)" />
@@ -60,6 +63,7 @@
                     <ui:Button name="reset-progress" class="btn btn--quiet settings-reset" text="Reset all progress" />
                 </ui:ScrollView>
                 <ui:Button name="settings-close" class="btn btn--approve settings-resume" text="Resume" />
+                <ui:Button name="quit-game" class="btn btn--quiet settings-quit" text="Quit game" />
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

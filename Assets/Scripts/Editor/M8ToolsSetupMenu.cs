@@ -89,6 +89,7 @@ namespace Lighthouse.EditorTools
             doc.sortingOrder = 20;                       // above the level HUDs (0) and the title screen (10)
             settingsGo.AddComponent<SettingsMenu>();
             var quality = settingsGo.AddComponent<QualityApplier>();
+            settingsGo.AddComponent<PerformanceGovernor>();    // M11: frame rate per platform + adaptive resolution
             var qSo = new SerializedObject(quality);
             qSo.FindProperty("rain").objectReferenceValue = rain;
             qSo.ApplyModifiedPropertiesWithoutUndo();

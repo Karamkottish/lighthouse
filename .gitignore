@@ -43,3 +43,6 @@ Thumbs.db
 
 # Browser-test screenshots (Playwright)
 .playwright-mcp/
+
+# Store screenshots taken with F12 (in the Unity project folder)
+/[Ss]creenshots/

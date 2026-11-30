@@ -20,7 +20,8 @@ namespace Lighthouse.Game
         Slider ambience;
         Toggle captions, reduceMotion;
         Label caption, perf;
-        Toggle showFps;
+        Toggle showFps, autoQuality, batterySaver, vibration;
+        Button quitButton;
         float captionUntil;
         float avgFrame = 1f / 60f, worstFrame, perfLabelTimer;
         static SettingsMenu instance;
@@ -64,6 +65,10 @@ namespace Lighthouse.Game
             caption = root.Q<Label>("caption");
             perf = root.Q<Label>("perf");
             showFps = root.Q<Toggle>("show-fps");
+            autoQuality = root.Q<Toggle>("auto-quality");
+            batterySaver = root.Q<Toggle>("battery-saver");
+            vibration = root.Q<Toggle>("vibration");
+            quitButton = root.Q<Button>("quit-game");
             instance = this;
 
             // Buttons must not keep keyboard focus: Space would "click" the focused one (and Space is the foghorn).
@@ -87,6 +92,21 @@ namespace Lighthouse.Game
             captions?.RegisterValueChangedCallback(e => Change(s => s.Captions = e.newValue));
             reduceMotion?.RegisterValueChangedCallback(e => Change(s => s.ReduceMotion = e.newValue));
             showFps?.RegisterValueChangedCallback(e => Change(s => s.ShowFps = e.newValue));
+            autoQuality?.RegisterValueChangedCallback(e => Change(s => s.AutoQuality = e.newValue));
+            batterySaver?.RegisterValueChangedCallback(e => Change(s => s.BatterySaver = e.newValue));
+            vibration?.RegisterValueChangedCallback(e => Change(s => s.Vibration = e.newValue));
+            if (quitButton != null)
+            {
+                quitButton.clicked += QuitGame;
+                // M11: only where quitting makes sense. Browsers close the tab; Apple rejects apps with a quit button.
+                bool canQuit = Application.platform == RuntimePlatform.Android ||
+                               Application.platform == RuntimePlatform.WindowsPlayer ||
+                               Application.platform == RuntimePlatform.OSXPlayer ||
+                               Application.platform == RuntimePlatform.LinuxPlayer;
+                quitButton.EnableInClassList("hidden", !canQuit);
+            }
+            // Vibration only matters on phones and tablets.
+            vibration?.EnableInClassList("hidden", !Application.isMobilePlatform);
             if (text100 != null) text100.clicked += () => Change(s => s.TextScale = 1f);
             if (text115 != null) text115.clicked += () => Change(s => s.TextScale = 1.15f);
             if (text130 != null) text130.clicked += () => Change(s => s.TextScale = 1.3f);
@@ -119,6 +139,17 @@ namespace Lighthouse.Game
 
             if (Keyboard.current != null && Keyboard.current.f3Key.wasPressedThisFrame)
                 Change(s => s.ShowFps = !s.ShowFps);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            // M11: store screenshots. F12 saves the game view (without the editor) at 1×, Shift+F12 at 2× resolution.
+            if (Keyboard.current != null && Keyboard.current.f12Key.wasPressedThisFrame)
+            {
+                System.IO.Directory.CreateDirectory("Screenshots");
+                int scale = Keyboard.current.shiftKey.isPressed ? 2 : 1;
+                string file = $"Screenshots/Lighthouse-{System.DateTime.Now:yyyyMMdd-HHmmss}-{Screen.width * scale}x{Screen.height * scale}.png";
+                ScreenCapture.CaptureScreenshot(file, scale);
+                ShowCaption($"Screenshot saved: {file}");
+            }
+#endif
             UpdatePerf();
 
             if (captionUntil > 0f && Time.unscaledTime > captionUntil)
@@ -195,6 +226,9 @@ namespace Lighthouse.Game
             captions?.SetValueWithoutNotify(s.Captions);
             reduceMotion?.SetValueWithoutNotify(s.ReduceMotion);
             showFps?.SetValueWithoutNotify(s.ShowFps);
+            autoQuality?.SetValueWithoutNotify(s.AutoQuality);
+            batterySaver?.SetValueWithoutNotify(s.BatterySaver);
+            vibration?.SetValueWithoutNotify(s.Vibration);
             perf?.EnableInClassList("hidden", !s.ShowFps);
             text100?.EnableInClassList("seg--on", s.TextScale < 1.07f);
             text115?.EnableInClassList("seg--on", s.TextScale >= 1.07f && s.TextScale < 1.22f);
@@ -216,7 +250,7 @@ namespace Lighthouse.Game
             perfLabelTimer -= dt;
             if (perfLabelTimer > 0f) return;
             perfLabelTimer = 0.25f;
-            perf.text = $"{1f / avgFrame:0} FPS · {avgFrame * 1000f:0.0} ms · worst {worstFrame * 1000f:0} ms · {ResponsiveLayout.Current.ToString().ToLowerInvariant()} · {Screen.width}×{Screen.height}";
+            perf.text = $"{1f / avgFrame:0} FPS · {avgFrame * 1000f:0.0} ms · worst {worstFrame * 1000f:0} ms · res {PerformanceGovernor.RenderScale * 100f:0}% · {ResponsiveLayout.Current.ToString().ToLowerInvariant()} · {Screen.width}×{Screen.height}";
             perf.EnableInClassList("perf--slow", avgFrame > 1f / 59f);
         }
 
@@ -227,6 +261,26 @@ namespace Lighthouse.Game
             instance.caption.text = text;
             instance.caption.RemoveFromClassList("hidden");
             instance.captionUntil = Time.unscaledTime + 3.5f;
+        }
+
+        void QuitGame()
+        {
+            PlayerPrefs.Save();
+            Application.Quit();
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#endif
+        }
+
+        /// <summary>
+        /// M11 (phones): when the app goes to the background (a call, the home button), save at once (the OS may close a
+        /// background app without warning) and show the pause menu, so the player comes back to a paused game, not to a wreck.
+        /// </summary>
+        void OnApplicationPause(bool paused)
+        {
+            if (!paused) return;
+            PlayerPrefs.Save();
+            if (Application.isMobilePlatform && Application.platform != RuntimePlatform.WebGLPlayer && !IsOpen) Open();
         }
 
         void HideRotateHint()

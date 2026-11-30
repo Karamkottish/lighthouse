@@ -24,6 +24,7 @@ namespace Lighthouse.Game
 
         Volume lowVolume;
         VolumeProfile lowProfile;
+        int highOceanCells = -1;
 
         void OnEnable()
         {
@@ -35,6 +36,12 @@ namespace Lighthouse.Game
         {
             GameSettingsService.Changed -= Apply;
             Shader.DisableKeyword(LowQualityKeyword);   // don't leave the editor in Low after Play mode
+        }
+
+        void Update()
+        {
+            // The ocean may enable after us (scene load order): apply once it exists.
+            if (highOceanCells < 0 && OceanSurface.Active != null) Apply();
         }
 
         void OnDestroy()
@@ -60,6 +67,14 @@ namespace Lighthouse.Game
             }
 
             AudioListener.volume = GameSettings.VolumeToGain(s.Volume01);
+
+            // M11: a lighter ocean mesh on Low (60% of the cells per side = about 36% of the vertices).
+            OceanSurface ocean = OceanSurface.Active;
+            if (ocean != null)
+            {
+                if (highOceanCells < 0) highOceanCells = ocean.Cells;
+                ocean.Cells = low ? Mathf.RoundToInt(highOceanCells * 0.6f) : highOceanCells;
+            }
         }
 
         void EnsureLowVolume()

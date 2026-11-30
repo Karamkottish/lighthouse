@@ -79,6 +79,22 @@ namespace Lighthouse.Game
         /// <summary>The wave clock shared with the shader (seconds).</summary>
         public float CurrentTime { get; private set; }
 
+        /// <summary>
+        /// M11: mesh resolution (cells per side). Graphics: Low uses fewer: (cells + 1)² vertices, so 108 instead of 180
+        /// is 11.9k vertices instead of 32.8k. The waves are identical (the shader and HeightAt don't depend on the mesh).
+        /// </summary>
+        public int Cells
+        {
+            get => cells;
+            set
+            {
+                int c = Mathf.Clamp(value, 32, 220);
+                if (c == cells) return;
+                cells = c;
+                dirty = true;
+            }
+        }
+
         public float WaveScale
         {
             get => waveScale;

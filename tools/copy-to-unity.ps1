@@ -18,7 +18,7 @@ if (-not (Test-Path (Join-Path $UnityProject "Assets"))) {
 }
 
 # robocopy /E = include subfolders. Exit codes 0-7 mean success.
-foreach ($folder in @("Scripts", "Shaders", "UI", "WebGLTemplates")) {
+foreach ($folder in @("Scripts", "Shaders", "UI", "WebGLTemplates", "Plugins")) {
     $src = Join-Path $repo "Assets\$folder"
     if (-not (Test-Path $src)) { continue }
     robocopy $src (Join-Path $UnityProject "Assets\$folder") /E /NJH /NJS /NP | Out-Host

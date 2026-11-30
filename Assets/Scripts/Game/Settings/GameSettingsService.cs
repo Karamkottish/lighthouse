@@ -17,8 +17,21 @@ namespace Lighthouse.Game
 
         public static GameSettings Current => current ??= GameSettings.Load(new PlayerPrefsStore(), DefaultGraphics);
 
-        /// <summary>Phones and tablets start on Low; desktops (browser or .exe) on High.</summary>
-        public static GraphicsQuality DefaultGraphics => Application.isMobilePlatform ? GraphicsQuality.Low : GraphicsQuality.High;
+        /// <summary>
+        /// The first-launch Graphics setting (M11). Desktops start on High. Phones and tablets start on Low, except a native
+        /// app on a clearly high-end device (≥ 6 GB RAM, ≥ 8 cores). Browsers on phones always start Low: they share the
+        /// phone with the browser itself. Either way PerformanceGovernor adapts at runtime if the guess was wrong.
+        /// </summary>
+        public static GraphicsQuality DefaultGraphics
+        {
+            get
+            {
+                if (!Application.isMobilePlatform) return GraphicsQuality.High;
+                bool highEnd = Application.platform != RuntimePlatform.WebGLPlayer &&
+                               SystemInfo.systemMemorySize >= 6000 && SystemInfo.processorCount >= 8;
+                return highEnd ? GraphicsQuality.High : GraphicsQuality.Low;
+            }
+        }
 
         public static event Action Changed;
 

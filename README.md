@@ -33,6 +33,8 @@ and guide every ship home before dawn.
 | [docs/08-tutorials-and-phones.md](docs/08-tutorials-and-phones.md) | 📱 **Tutorials + phone layout**: guided Sunlight / Lamplight tutorials, sm · md · lg · xl breakpoints, safe areas, FOV fit for iPhone and Android |
 | [docs/09-m9-sound-and-juice.md](docs/09-m9-sound-and-juice.md) | 🔊 **M9: Sound and Juice**: a synthesizer in C# (oscillators, filters, noise colours, envelopes, loops), 3D audio, floating rewards, captions and accessibility |
 | [docs/10-m10-ship-it.md](docs/10-m10-ship-it.md) | 🚀 **M10: Ship it**: app icon, web page template, web + Windows builds, GitHub Pages / itch.io, performance pass |
+| [docs/11-mobile-stores.md](docs/11-mobile-stores.md) | 📱 **M11: Any device + Play Store / App Store**: adaptive resolution, battery saver, Android App Bundle, iOS export, signing, privacy manifest, store listing |
+| [store/](store/) | Store art painted by code (icons, adaptive layers, feature graphic) and `listing.md` (texts within every limit) |
 | [docs/ocean-and-daylight.md](docs/ocean-and-daylight.md) | 🌊 **Ocean + Daylight**: hand-written Gerstner-wave ocean shader, ships riding the waves, sky, Day/Night presets (Day for now) |
 | [Assets/Scripts/](Assets/Scripts/) | Source laid out exactly like a Unity project: copy it into `<YourProject>/Assets/` |
 | [tools/copy-to-unity.ps1](tools/copy-to-unity.ps1) | Copies `Assets/Scripts`, `Shaders`, `UI`, `WebGLTemplates` and `docs` into the Unity project (adds and overwrites, never deletes) |
@@ -66,6 +68,7 @@ and guide every ship home before dawn.
 | M8½ | **Tutorials + phone layout**: guided tutorials for both levels; sm / md / lg / xl responsive UI, safe areas, camera FOV fit | 📄 docs + code ready |
 | M9 | **Sound and Juice**: 15 synthesized sounds + ambience, floating rewards, sparkles, UI animation, captions, text size, reduce motion | ✅ done |
 | M10 | **Ship it**: app icon, branded web page, web + Windows builds (zips), GitHub Pages / itch.io publishing, FPS overlay, v1.0.0 | 📄 docs + code ready |
+| M11 | **Any device + app stores**: performance governor (adaptive resolution), battery saver, mobile lifecycle, Android App Bundle, iOS Xcode export, icons for every store, privacy manifest + policy, store listing | 📄 docs + code ready |
 
 **Visuals are part of every milestone, not just the end.** No milestone counts as done until the
 [visual checklist](docs/visual-style-guide.md#-per-milestone-visual-checklist-run-before-saying-done) passes.

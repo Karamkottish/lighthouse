@@ -236,6 +236,10 @@ namespace Lighthouse.Game
         void OnShipWrecked(NightShip ship)
         {
             PlayAt(SoundBank.Wreck, ship.transform.position, 1f, 0.6f, Random.Range(0.9f, 1.05f));
+#if UNITY_ANDROID || UNITY_IOS
+            // M11: feel it on a phone too (MENU: Vibration). Android adds the VIBRATE permission automatically.
+            if (GameSettingsService.Current.Vibration) Handheld.Vibrate();
+#endif
             Caption("[Crash! A ship hit the rocks]");
         }
 

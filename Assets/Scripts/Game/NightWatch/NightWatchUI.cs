@@ -31,7 +31,7 @@ namespace Lighthouse.Game
         Button hornButton;
         Slider focusSlider;
         bool draggingFocus;
-        int lastSaved = -1, lastHulls = -1, lastMoney = -1;
+        int lastSaved = -1, lastHulls = -1, lastMoney = -1, lastNight = -1, lastShipCount = -1;
         readonly List<NightShip> scratch = new List<NightShip>();
         float toastUntil;
 
@@ -107,15 +107,32 @@ namespace Lighthouse.Game
         void Update()
         {
             if (director == null || director.Settings == null) return;
-            nightLabel.text = $"LEVEL 2 · NIGHT {director.Night}";
-            hullLabel.text = $"Hulls {director.HullTokens} / {director.Settings.HullTokens}";
-            hullLabel.EnableInClassList("pill--hull-low", director.HullTokens <= 1);
-            savedLabel.text = $"Saved {director.Score.Saved} / {director.Settings.ShipCount}";
-            moneyLabel.text = $"${director.Money:N0}";
-            // M9 juice: pop a pill when its number changes.
-            if (director.Score.Saved != lastSaved) { if (lastSaved >= 0) UiAnim.Pop(savedLabel); lastSaved = director.Score.Saved; }
-            if (director.HullTokens != lastHulls) { if (lastHulls >= 0) UiAnim.Pop(hullLabel); lastHulls = director.HullTokens; }
-            if (director.Money != lastMoney) { if (lastMoney >= 0) UiAnim.Pop(moneyLabel); lastMoney = director.Money; }
+            // M11: only build new strings when a number actually changes (no garbage every frame: smoother on phones).
+            if (director.Night != lastNight)
+            {
+                lastNight = director.Night;
+                nightLabel.text = $"LEVEL 2 · NIGHT {director.Night}";
+            }
+            if (director.HullTokens != lastHulls)
+            {
+                if (lastHulls >= 0) UiAnim.Pop(hullLabel);   // M9 juice
+                lastHulls = director.HullTokens;
+                hullLabel.text = $"Hulls {director.HullTokens} / {director.Settings.HullTokens}";
+                hullLabel.EnableInClassList("pill--hull-low", director.HullTokens <= 1);
+            }
+            if (director.Score.Saved != lastSaved || director.Settings.ShipCount != lastShipCount)
+            {
+                if (lastSaved >= 0 && director.Score.Saved != lastSaved) UiAnim.Pop(savedLabel);
+                lastSaved = director.Score.Saved;
+                lastShipCount = director.Settings.ShipCount;
+                savedLabel.text = $"Saved {director.Score.Saved} / {director.Settings.ShipCount}";
+            }
+            if (director.Money != lastMoney)
+            {
+                if (lastMoney >= 0) UiAnim.Pop(moneyLabel);
+                lastMoney = director.Money;
+                moneyLabel.text = $"${director.Money:N0}";
+            }
             if (stormLabel != null) stormLabel.EnableInClassList("pill--storm-flash", director.Lightning);
             UpdateTools();
             UpdateMarkers();
