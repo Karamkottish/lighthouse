@@ -23,5 +23,6 @@
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:Label name="select-money" class="select-money" text="Savings: $0" />
+        <ui:Label name="version" class="version" text="v1.0.0" />
     </ui:VisualElement>
 </ui:UXML>

@@ -36,6 +36,8 @@ namespace Lighthouse.Game
             root.Q<Label>("level2-progress").text = $"Night {PlayerPrefs.GetInt("lh.level2.night", 1)}" +
                 (bestNight > 0 ? $"  ·  best: survived night {bestNight}, ${PlayerPrefs.GetInt(NightWatchDirector.BestEarnedKey, 0):N0} in one night" : "");
             root.Q<Label>("select-money").text = $"Savings: ${PlayerPrefs.GetInt("lh.money", 0):N0}";
+            Label version = root.Q<Label>("version");
+            if (version != null) version.text = $"v{Application.version}";   // PlayerSettings.bundleVersion (M10)
         }
 
         void Choose(int level)

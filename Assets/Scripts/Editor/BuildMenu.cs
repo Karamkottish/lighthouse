@@ -25,7 +25,7 @@ namespace Lighthouse.EditorTools
                 return;
             if (!UnityEditor.SceneManagement.EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
 
-            PlayerSettings.productName = "Lighthouse";
+            ShipItMenu.PreparePlayer();                                         // M10: name, version, icon
             PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow;   // borderless full screen; Alt+Enter toggles
             PlayerSettings.defaultScreenWidth = 1920;
             PlayerSettings.defaultScreenHeight = 1080;
@@ -42,16 +42,12 @@ namespace Lighthouse.EditorTools
             };
 
             BuildReport report = BuildPipeline.BuildPlayer(options);
-            BuildSummary summary = report.summary;
-            if (summary.result == BuildResult.Succeeded)
-            {
-                Debug.Log($"[Lighthouse] Windows build OK: {summary.outputPath} ({summary.totalSize / (1024 * 1024)} MB, {summary.totalTime.TotalSeconds:F0} s)");
-                EditorUtility.RevealInFinder(summary.outputPath);
-            }
-            else
-            {
-                Debug.LogError($"[Lighthouse] Windows build {summary.result}: {summary.totalErrors} error(s). See the Console above.");
-            }
+            if (!ShipItMenu.Report(report, "Windows")) return;
+
+            // M10: one zip to share (Lighthouse.exe + its _Data folder + UnityPlayer.dll; "DoNotShip" debug files left out).
+            long bytes = ShipItMenu.Zip("Builds/Windows", "Builds/Lighthouse-Windows.zip");
+            Debug.Log($"[Lighthouse] Windows zip: Builds/Lighthouse-Windows.zip ({bytes / (1024f * 1024f):0.0} MB). Unzip anywhere and run Lighthouse.exe.");
+            EditorUtility.RevealInFinder("Builds/Lighthouse-Windows.zip");
         }
     }
 }

@@ -40,3 +40,6 @@ crashlytics-buildid.txt
 # OS
 .DS_Store
 Thumbs.db
+
+# Browser-test screenshots (Playwright)
+.playwright-mcp/

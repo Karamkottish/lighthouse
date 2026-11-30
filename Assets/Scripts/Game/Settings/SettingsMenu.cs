@@ -19,8 +19,10 @@ namespace Lighthouse.Game
         Button text100, text115, text130;
         Slider ambience;
         Toggle captions, reduceMotion;
-        Label caption;
+        Label caption, perf;
+        Toggle showFps;
         float captionUntil;
+        float avgFrame = 1f / 60f, worstFrame, perfLabelTimer;
         static SettingsMenu instance;
         Label rotateHint;
         float rotateHintUntil = -1f;
@@ -60,6 +62,8 @@ namespace Lighthouse.Game
             text115 = root.Q<Button>("text-115");
             text130 = root.Q<Button>("text-130");
             caption = root.Q<Label>("caption");
+            perf = root.Q<Label>("perf");
+            showFps = root.Q<Toggle>("show-fps");
             instance = this;
 
             // Buttons must not keep keyboard focus: Space would "click" the focused one (and Space is the foghorn).
@@ -82,6 +86,7 @@ namespace Lighthouse.Game
             ambience?.RegisterValueChangedCallback(e => Change(s => s.Ambience01 = e.newValue));
             captions?.RegisterValueChangedCallback(e => Change(s => s.Captions = e.newValue));
             reduceMotion?.RegisterValueChangedCallback(e => Change(s => s.ReduceMotion = e.newValue));
+            showFps?.RegisterValueChangedCallback(e => Change(s => s.ShowFps = e.newValue));
             if (text100 != null) text100.clicked += () => Change(s => s.TextScale = 1f);
             if (text115 != null) text115.clicked += () => Change(s => s.TextScale = 1.15f);
             if (text130 != null) text130.clicked += () => Change(s => s.TextScale = 1.3f);
@@ -111,6 +116,10 @@ namespace Lighthouse.Game
                 if (IsOpen) Close();
                 else if (!UpgradeShopUI.AnyOpen && UpgradeShopUI.LastClosedFrame != Time.frameCount) Open();
             }
+
+            if (Keyboard.current != null && Keyboard.current.f3Key.wasPressedThisFrame)
+                Change(s => s.ShowFps = !s.ShowFps);
+            UpdatePerf();
 
             if (captionUntil > 0f && Time.unscaledTime > captionUntil)
             {
@@ -185,9 +194,30 @@ namespace Lighthouse.Game
             ambience?.SetValueWithoutNotify(s.Ambience01);
             captions?.SetValueWithoutNotify(s.Captions);
             reduceMotion?.SetValueWithoutNotify(s.ReduceMotion);
+            showFps?.SetValueWithoutNotify(s.ShowFps);
+            perf?.EnableInClassList("hidden", !s.ShowFps);
             text100?.EnableInClassList("seg--on", s.TextScale < 1.07f);
             text115?.EnableInClassList("seg--on", s.TextScale >= 1.07f && s.TextScale < 1.22f);
             text130?.EnableInClassList("seg--on", s.TextScale >= 1.22f);
+        }
+
+        /// <summary>
+        /// M10 formula 5: frame time as an exponential moving average, avg ← avg + (dt − avg)·(1 − e^(−dt/0.5 s)), so the
+        /// number is steady enough to read. "worst" is a decaying maximum: it jumps up on a hitch, then fades over ~1 s.
+        /// Over 16.7 ms (under 60 FPS) the label turns red. The text updates 4× per second (no garbage every frame).
+        /// </summary>
+        void UpdatePerf()
+        {
+            float dt = Time.unscaledDeltaTime;
+            if (dt <= 0f) return;
+            avgFrame += (dt - avgFrame) * (1f - Mathf.Exp(-dt / 0.5f));
+            worstFrame = Mathf.Max(dt, worstFrame * Mathf.Exp(-dt / 1f));
+            if (perf == null || !GameSettingsService.Current.ShowFps) return;
+            perfLabelTimer -= dt;
+            if (perfLabelTimer > 0f) return;
+            perfLabelTimer = 0.25f;
+            perf.text = $"{1f / avgFrame:0} FPS · {avgFrame * 1000f:0.0} ms · worst {worstFrame * 1000f:0} ms · {ResponsiveLayout.Current.ToString().ToLowerInvariant()} · {Screen.width}×{Screen.height}";
+            perf.EnableInClassList("perf--slow", avgFrame > 1f / 59f);
         }
 
         /// <summary>M9 accessibility: show a sound caption for 3.5 s (called by AudioDirector when Captions is on).</summary>

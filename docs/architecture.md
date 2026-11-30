@@ -49,6 +49,8 @@
 
 | M9 | `Synth` (noise, filters, oscillators, envelopes, loops), `SoundBank` (15 recipes); `GameSettings` + ambience/captions/reduce motion/text size | `AudioDirector`, `JuiceDirector`, `UiAnim`; editor: `M9SoundJuiceSetupMenu` |
 
+| M10 | `AppIcon` (SDF-painted icon) | FPS overlay in `SettingsMenu`; web page template `Assets/WebGLTemplates/Lighthouse`; editor: `ShipItMenu` (player settings, web build + zip), `BuildMenu` (Windows + zip); `tools/publish-web.ps1` (gh-pages) |
+
 **Audio and juice are observers:** `AudioDirector` and `JuiceDirector` only subscribe to events the game already raises
 (`Sounded`, `Thundered`, `ShipSaved`, `ShipWrecked`, `ShipArrived`, `Decided`, UI clicks). Remove them and the game still plays.
 

@@ -27,6 +27,15 @@
 }
 .bp-sm .caption { left: 8px; right: 8px; bottom: 200px; font-size: 15px; }
 
+/* M10 performance overlay: top-left, monospace-ish, never in the way. */
+.perf {
+    position: absolute; left: 8px; top: 64px;
+    padding: 4px 8px; border-radius: 6px;
+    background-color: rgba(4, 8, 14, 0.75);
+    color: rgb(127, 227, 255); font-size: 13px; -unity-font-style: bold;
+}
+.perf--slow { color: rgb(255, 90, 54); }
+
 .settings-backdrop {
     position: absolute; left: 0; top: 0; right: 0; bottom: 0;
     background-color: rgba(4, 8, 14, 0.6);

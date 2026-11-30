@@ -11,6 +11,8 @@ and guide every ship home before dawn.
 - **No external or paid assets**: built-in shapes, procedural meshes and textures, URP lights, fog, post-processing,
   particles and Shader Graph.
 
+> ▶ **Play in your browser** (after the first publish, docs/10): **https://karamkottish.github.io/lighthouse/**: desktop or phone.
+
 ---
 
 ## Where things are
@@ -30,9 +32,11 @@ and guide every ship home before dawn.
 | [docs/07-m8-keepers-tools.md](docs/07-m8-keepers-tools.md) | 📯 **M8: Keeper's Tools and Settings**: foghorn ring and falloff, settings/pause menu, decibel volume, Graphics Low/High, touch controls |
 | [docs/08-tutorials-and-phones.md](docs/08-tutorials-and-phones.md) | 📱 **Tutorials + phone layout**: guided Sunlight / Lamplight tutorials, sm · md · lg · xl breakpoints, safe areas, FOV fit for iPhone and Android |
 | [docs/09-m9-sound-and-juice.md](docs/09-m9-sound-and-juice.md) | 🔊 **M9: Sound and Juice**: a synthesizer in C# (oscillators, filters, noise colours, envelopes, loops), 3D audio, floating rewards, captions and accessibility |
+| [docs/10-m10-ship-it.md](docs/10-m10-ship-it.md) | 🚀 **M10: Ship it**: app icon, web page template, web + Windows builds, GitHub Pages / itch.io, performance pass |
 | [docs/ocean-and-daylight.md](docs/ocean-and-daylight.md) | 🌊 **Ocean + Daylight**: hand-written Gerstner-wave ocean shader, ships riding the waves, sky, Day/Night presets (Day for now) |
 | [Assets/Scripts/](Assets/Scripts/) | Source laid out exactly like a Unity project: copy it into `<YourProject>/Assets/` |
-| [tools/copy-to-unity.ps1](tools/copy-to-unity.ps1) | Copies `Assets/Scripts` and `docs` into the Unity project (adds and overwrites, never deletes) |
+| [tools/copy-to-unity.ps1](tools/copy-to-unity.ps1) | Copies `Assets/Scripts`, `Shaders`, `UI`, `WebGLTemplates` and `docs` into the Unity project (adds and overwrites, never deletes) |
+| [tools/publish-web.ps1](tools/publish-web.ps1) | Publishes the web build to the `gh-pages` branch (GitHub Pages) |
 
 > **Your Unity project:** `C:\Dev\Lighthouse\My project (1)` (outside OneDrive). Each milestone also has a one-click
 > **Lighthouse → M# · …** menu in Unity that performs its setup steps; the docs explain every value it sets.
@@ -60,8 +64,8 @@ and guide every ship home before dawn.
 | M7 | **The Storm**: nightly weather (rain, current, rougher sea), lightning reveals + thunder, hand-written volumetric beam shader | ✅ done |
 | M8 | **Keeper's Tools and Settings**: foghorn, settings/pause menu (Graphics Low/High, volume, controls), touch focus slider, best-night records | 📄 docs + code ready |
 | M8½ | **Tutorials + phone layout**: guided tutorials for both levels; sm / md / lg / xl responsive UI, safe areas, camera FOV fit | 📄 docs + code ready |
-| M9 | **Sound and Juice**: 15 synthesized sounds + ambience, floating rewards, sparkles, UI animation, captions, text size, reduce motion | 📄 docs + code ready |
-| M10 | **Ship it**: WebGL build, performance pass, publish on itch.io / GitHub Pages | ⏳ |
+| M9 | **Sound and Juice**: 15 synthesized sounds + ambience, floating rewards, sparkles, UI animation, captions, text size, reduce motion | ✅ done |
+| M10 | **Ship it**: app icon, branded web page, web + Windows builds (zips), GitHub Pages / itch.io publishing, FPS overlay, v1.0.0 | 📄 docs + code ready |
 
 **Visuals are part of every milestone, not just the end.** No milestone counts as done until the
 [visual checklist](docs/visual-style-guide.md#-per-milestone-visual-checklist-run-before-saying-done) passes.

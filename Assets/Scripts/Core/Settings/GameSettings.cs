@@ -19,6 +19,7 @@ namespace Lighthouse.Core
         public const string CaptionsKey = "lh.settings.captions";    // M9: show [Thunder] etc. for important sounds
         public const string ReduceMotionKey = "lh.settings.reduceMotion"; // M9: no camera shake / pulsing
         public const string TextScaleKey = "lh.settings.textScale";  // M9: 100, 115 or 130 (% text and UI size)
+        public const string ShowFpsKey = "lh.settings.showFps";      // M10: performance overlay (also F3)
 
         public const float MinTurn = 0.5f, MaxTurn = 2f;
         /// <summary>The volume slider spans this many decibels (formula 5).</summary>
@@ -37,6 +38,8 @@ namespace Lighthouse.Core
         public bool ReduceMotion;
         /// <summary>M9: 1.0, 1.15 or 1.3: scales the whole UI (ResponsiveLayout).</summary>
         public float TextScale = 1f;
+        /// <summary>M10: show the FPS / frame-time overlay (top-left).</summary>
+        public bool ShowFps;
 
         public enum TouchControlsMode { Auto = 0, Always = 1, Never = 2 }
 
@@ -53,6 +56,7 @@ namespace Lighthouse.Core
                 Captions = store.GetInt(CaptionsKey, 0) != 0,
                 ReduceMotion = store.GetInt(ReduceMotionKey, 0) != 0,
                 TextScale = Math.Clamp(store.GetInt(TextScaleKey, 100), 100, 130) / 100f,
+                ShowFps = store.GetInt(ShowFpsKey, 0) != 0,
             };
         }
 
@@ -67,6 +71,7 @@ namespace Lighthouse.Core
             store.SetInt(CaptionsKey, Captions ? 1 : 0);
             store.SetInt(ReduceMotionKey, ReduceMotion ? 1 : 0);
             store.SetInt(TextScaleKey, (int)Math.Round(TextScale * 100f));
+            store.SetInt(ShowFpsKey, ShowFps ? 1 : 0);
             store.Save();
         }
 

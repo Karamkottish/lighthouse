@@ -65,4 +65,5 @@
 .level-name { font-size: 28px; -unity-font-style: bold; margin: 6px 0; }
 .level-desc { font-size: 15px; white-space: normal; color: rgb(190, 202, 218); margin-bottom: 10px; }
 .level-progress { font-size: 15px; color: rgb(255, 227, 163); margin-bottom: 14px; }
+.version { position: absolute; right: 12px; bottom: 8px; font-size: 12px; color: rgba(143, 160, 184, 0.7); }
 .select-money { font-size: 22px; -unity-font-style: bold; color: rgb(255, 200, 97); margin-top: 24px; }

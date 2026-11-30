@@ -1,0 +1,68 @@
+/* Lighthouse web page (M10). Palette from docs/visual-style-guide.md: sky.fog #0B1526, ui.accent #FFC861, ui.text #E8EEF7. */
+
+html, body {
+  margin: 0; padding: 0; height: 100%; overflow: hidden;
+  background: #0B1526;                       /* = the game's fog colour: notch areas and letterboxing blend in */
+  color: #E8EEF7;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;               /* no iOS long-press callout */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The frame fills the window but stays inside the safe area (notch, Dynamic Island, home bar, Android cut-outs). */
+#frame {
+  position: fixed; inset: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  box-sizing: border-box;
+}
+
+#unity-canvas {
+  width: 100%; height: 100%; display: block;
+  background: #0B1526;
+  touch-action: none;                        /* drag = aim the beam, not scroll the page */
+  outline: none;
+}
+
+/* ---- loading screen ---- */
+#loader {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  background: radial-gradient(ellipse at 50% 35%, #1C2F52 0%, #0B1526 70%);
+  transition: opacity 0.6s ease-out;
+  padding: 24px; box-sizing: border-box; text-align: center;
+}
+#loader.done { opacity: 0; pointer-events: none; }
+#loader-icon { width: 112px; height: 112px; border-radius: 24px; box-shadow: 0 0 60px rgba(255, 200, 97, 0.25); }
+#loader-title { font-size: 40px; font-weight: 700; letter-spacing: 14px; color: #FFE3A3; margin-top: 10px; padding-left: 14px; }
+#loader-sub { font-size: 13px; letter-spacing: 4px; color: #8FA0B8; }
+#loader-track {
+  width: min(360px, 80vw); height: 8px; margin-top: 18px;
+  border-radius: 4px; background: rgba(255, 255, 255, 0.08); overflow: hidden;
+}
+#loader-fill { width: 0; height: 100%; background: #FFC861; border-radius: 4px; transition: width 0.2s ease-out; }
+#loader-text { font-size: 14px; color: #E8EEF7; }
+#loader-hint { font-size: 12px; color: #8FA0B8; max-width: 360px; margin-top: 8px; }
+
+/* ---- engine messages ---- */
+#banner { position: absolute; left: 0; right: 0; top: 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
+.banner-item {
+  max-width: min(640px, 90vw); padding: 10px 14px; border-radius: 10px;
+  background: rgba(14, 22, 36, 0.93); border: 1px solid #26364F; border-top: 3px solid #FFC861;
+  font-size: 14px;
+}
+.banner-item.warning { border-top-color: #FFC861; }
+.banner-item.error { border-top-color: #FF5A36; pointer-events: auto; }
+
+@media (max-width: 480px) {
+  #loader-title { font-size: 30px; letter-spacing: 10px; padding-left: 10px; }
+  #loader-icon { width: 88px; height: 88px; border-radius: 20px; }
+}
+/* Phones held sideways (~390 px tall): a compact loader. */
+@media (max-height: 480px) {
+  #loader { gap: 6px; }
+  #loader-icon { width: 64px; height: 64px; border-radius: 14px; }
+  #loader-title { font-size: 28px; letter-spacing: 10px; margin-top: 4px; }
+  #loader-track { margin-top: 10px; }
+  #loader-hint { display: none; }
+}
