@@ -129,6 +129,12 @@
     position: absolute; bottom: 28px; left: 28%; right: 28%;
     font-size: 19px; white-space: normal; -unity-text-align: middle-center;
 }
+/* M9 juice: toasts fade and slide up into place (UiAnim.ShowSliding adds .slide-in one frame after showing). */
+.toast { opacity: 0; translate: 0 16px; transition-property: opacity, translate; transition-duration: 0.25s, 0.25s; transition-timing-function: ease-out-cubic, ease-out-cubic; }
+.toast.slide-in { opacity: 1; translate: 0 0; }
+/* M9 juice: a number changed → the pill pops (UiAnim.Pop). */
+.pill { transition-property: scale; transition-duration: 0.14s; }
+.pop { scale: 1.2 1.2; }
 .toast--good { border-top-color: rgb(61, 255, 154); }
 .toast--bad { border-top-color: rgb(255, 90, 54); }
 .hint {

@@ -104,6 +104,10 @@ namespace Lighthouse.Game
             }
 
             float brightness = schedule.Brightness(clock);
+            // M9 accessibility (reduce motion and flashing): one soft glow instead of 2–4 bright flickers.
+            // Repeated full-screen flashes can trigger photosensitive seizures (WCAG 2.3.1: no more than 3 flashes per second).
+            if (GameSettingsService.Current.ReduceMotion && schedule.Last != null)
+                brightness = 0.3f * Synth.Decay(clock - schedule.Last.Time, 0.4f);
             director.Lightning = schedule.Revealing(clock);   // captains see every rock for 0.5 s (formula 5)
             if (timeOfDay != null) timeOfDay.SetFlash(brightness);
             if (bolt != null) bolt.SetBrightness(brightness);

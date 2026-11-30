@@ -47,6 +47,11 @@
 
 | M8½ | `TutorialStep`, `TutorialScripts`, `TutorialProgress` | `TutorialRunner`, `ResponsiveLayout` (breakpoint classes + UI scale + safe area), `CameraFit`; `Responsive.uss`; editor: `TutorialAndPhoneSetupMenu` |
 
+| M9 | `Synth` (noise, filters, oscillators, envelopes, loops), `SoundBank` (15 recipes); `GameSettings` + ambience/captions/reduce motion/text size | `AudioDirector`, `JuiceDirector`, `UiAnim`; editor: `M9SoundJuiceSetupMenu` |
+
+**Audio and juice are observers:** `AudioDirector` and `JuiceDirector` only subscribe to events the game already raises
+(`Sounded`, `Thundered`, `ShipSaved`, `ShipWrecked`, `ShipArrived`, `Decided`, UI clicks). Remove them and the game still plays.
+
 **Responsive UI without @media:** `ResponsiveLayout` measures the screen in logical px and adds `bp-sm/md/lg/xl`, `is-portrait`,
 `is-short` to every document root; `Responsive.uss` (included by every UXML) rearranges with descendant selectors.
 

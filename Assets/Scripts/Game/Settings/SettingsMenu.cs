@@ -16,6 +16,12 @@ namespace Lighthouse.Game
     {
         VisualElement root, panel;
         Button menuButton, closeButton, gfxHigh, gfxLow, touchAuto, touchOn, touchOff, resetButton, replayButton;
+        Button text100, text115, text130;
+        Slider ambience;
+        Toggle captions, reduceMotion;
+        Label caption;
+        float captionUntil;
+        static SettingsMenu instance;
         Label rotateHint;
         float rotateHintUntil = -1f;
         Slider volume, turn;
@@ -47,6 +53,14 @@ namespace Lighthouse.Game
             gfxNote = root.Q<Label>("gfx-note");
             volumeNote = root.Q<Label>("volume-note");
             turnNote = root.Q<Label>("turn-note");
+            ambience = root.Q<Slider>("ambience");
+            captions = root.Q<Toggle>("captions");
+            reduceMotion = root.Q<Toggle>("reduce-motion");
+            text100 = root.Q<Button>("text-100");
+            text115 = root.Q<Button>("text-115");
+            text130 = root.Q<Button>("text-130");
+            caption = root.Q<Label>("caption");
+            instance = this;
 
             // Buttons must not keep keyboard focus: Space would "click" the focused one (and Space is the foghorn).
             root.Query<Button>().ForEach(b => b.focusable = false);
@@ -65,6 +79,12 @@ namespace Lighthouse.Game
             volume.RegisterValueChangedCallback(e => Change(s => s.Volume01 = e.newValue));
             turn.RegisterValueChangedCallback(e => Change(s => s.TurnSpeed = e.newValue));
             invertScroll.RegisterValueChangedCallback(e => Change(s => s.InvertScroll = e.newValue));
+            ambience?.RegisterValueChangedCallback(e => Change(s => s.Ambience01 = e.newValue));
+            captions?.RegisterValueChangedCallback(e => Change(s => s.Captions = e.newValue));
+            reduceMotion?.RegisterValueChangedCallback(e => Change(s => s.ReduceMotion = e.newValue));
+            if (text100 != null) text100.clicked += () => Change(s => s.TextScale = 1f);
+            if (text115 != null) text115.clicked += () => Change(s => s.TextScale = 1.15f);
+            if (text130 != null) text130.clicked += () => Change(s => s.TextScale = 1.3f);
 
             pauseAction = new InputAction("Pause", InputActionType.Button);
             pauseAction.AddBinding("<Keyboard>/escape");
@@ -90,6 +110,12 @@ namespace Lighthouse.Game
                 // Esc also closes the shop; if the shop was open (or just closed this frame), let it have the key.
                 if (IsOpen) Close();
                 else if (!UpgradeShopUI.AnyOpen && UpgradeShopUI.LastClosedFrame != Time.frameCount) Open();
+            }
+
+            if (captionUntil > 0f && Time.unscaledTime > captionUntil)
+            {
+                caption?.AddToClassList("hidden");
+                captionUntil = 0f;
             }
 
             if (rotateHint != null && rotateHintUntil < 0f && rotateHint.resolvedStyle.display == DisplayStyle.Flex)
@@ -156,6 +182,21 @@ namespace Lighthouse.Game
             turn.SetValueWithoutNotify(s.TurnSpeed);
             turnNote.text = $"Beam turn speed ×{s.TurnSpeed:0.00}";
             invertScroll.SetValueWithoutNotify(s.InvertScroll);
+            ambience?.SetValueWithoutNotify(s.Ambience01);
+            captions?.SetValueWithoutNotify(s.Captions);
+            reduceMotion?.SetValueWithoutNotify(s.ReduceMotion);
+            text100?.EnableInClassList("seg--on", s.TextScale < 1.07f);
+            text115?.EnableInClassList("seg--on", s.TextScale >= 1.07f && s.TextScale < 1.22f);
+            text130?.EnableInClassList("seg--on", s.TextScale >= 1.22f);
+        }
+
+        /// <summary>M9 accessibility: show a sound caption for 3.5 s (called by AudioDirector when Captions is on).</summary>
+        public static void ShowCaption(string text)
+        {
+            if (instance == null || instance.caption == null) return;
+            instance.caption.text = text;
+            instance.caption.RemoveFromClassList("hidden");
+            instance.captionUntil = Time.unscaledTime + 3.5f;
         }
 
         void HideRotateHint()

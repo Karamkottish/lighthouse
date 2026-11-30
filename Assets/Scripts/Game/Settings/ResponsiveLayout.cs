@@ -54,10 +54,14 @@ namespace Lighthouse.Game
             originalScale = panelSettings.scale;
             saved = true;
             lastWidth = -1;
+            GameSettingsService.Changed += ForceRefresh;   // M9: the Text size setting changes the scale
         }
+
+        void ForceRefresh() => lastWidth = -1;
 
         void OnDisable()
         {
+            GameSettingsService.Changed -= ForceRefresh;
             if (saved && panelSettings != null)
             {
                 panelSettings.scaleMode = originalMode;
@@ -92,6 +96,7 @@ namespace Lighthouse.Game
 
             // ---- formula 2: how many layout units one logical pixel gets ----
             float units = bp == Breakpoint.Sm ? smUnits : bp == Breakpoint.Md ? mdUnits : bp == Breakpoint.Lg ? lgUnits : xlDesignWidth / logicalW;
+            units /= Mathf.Max(1f, GameSettingsService.Current.TextScale);   // M9 accessibility: 115% / 130% = fewer units per px = bigger UI
             float scale = dpr / units;                         // device pixels per layout unit
             panelSettings.scaleMode = PanelScaleMode.ConstantPixelSize;
             panelSettings.scale = scale;

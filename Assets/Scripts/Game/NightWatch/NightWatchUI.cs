@@ -31,6 +31,7 @@ namespace Lighthouse.Game
         Button hornButton;
         Slider focusSlider;
         bool draggingFocus;
+        int lastSaved = -1, lastHulls = -1, lastMoney = -1;
         readonly List<NightShip> scratch = new List<NightShip>();
         float toastUntil;
 
@@ -111,12 +112,16 @@ namespace Lighthouse.Game
             hullLabel.EnableInClassList("pill--hull-low", director.HullTokens <= 1);
             savedLabel.text = $"Saved {director.Score.Saved} / {director.Settings.ShipCount}";
             moneyLabel.text = $"${director.Money:N0}";
+            // M9 juice: pop a pill when its number changes.
+            if (director.Score.Saved != lastSaved) { if (lastSaved >= 0) UiAnim.Pop(savedLabel); lastSaved = director.Score.Saved; }
+            if (director.HullTokens != lastHulls) { if (lastHulls >= 0) UiAnim.Pop(hullLabel); lastHulls = director.HullTokens; }
+            if (director.Money != lastMoney) { if (lastMoney >= 0) UiAnim.Pop(moneyLabel); lastMoney = director.Money; }
             if (stormLabel != null) stormLabel.EnableInClassList("pill--storm-flash", director.Lightning);
             UpdateTools();
             UpdateMarkers();
             if (toastUntil > 0f && Time.unscaledTime > toastUntil)
             {
-                toast.AddToClassList("hidden");
+                UiAnim.Hide(toast);
                 toastUntil = 0f;
             }
         }
@@ -157,7 +162,7 @@ namespace Lighthouse.Game
 
                 float fear = s.Brain.Panic.Value;
                 // Pulse faster as panic grows (and not by colour alone, for colour-blind players).
-                float pulse = 1f + 0.18f * fear * Mathf.Sin(Time.time * (3f + 9f * fear));
+                float pulse = GameSettingsService.Current.ReduceMotion ? 1f : 1f + 0.18f * fear * Mathf.Sin(Time.time * (3f + 9f * fear));
                 m.style.scale = new Scale(new Vector3(pulse, pulse, 1f));
                 m.style.backgroundColor = Color.Lerp(calm, panic, fear);
                 m.text = s.Brain.Panic.Frozen ? "!!" : "";
@@ -257,7 +262,7 @@ namespace Lighthouse.Game
             toast.text = text;
             toast.EnableInClassList("toast--good", good);
             toast.EnableInClassList("toast--bad", !good);
-            toast.RemoveFromClassList("hidden");
+            UiAnim.ShowSliding(toast);
             toastUntil = Time.unscaledTime + seconds;
         }
     }

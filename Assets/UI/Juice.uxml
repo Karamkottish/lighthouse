@@ -1,0 +1,5 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <!-- M9 juice layer: floating "+$150" numbers (JuiceDirector.cs adds and removes them). Never catches the pointer. -->
+    <Style src="Juice.uss" />
+    <ui:VisualElement name="juice-layer" class="juice-layer" picking-mode="Ignore" />
+</ui:UXML>

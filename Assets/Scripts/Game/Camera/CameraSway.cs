@@ -42,16 +42,19 @@ namespace Lighthouse.Game
             float nr = Mathf.PerlinNoise(seed + 20f, t) * 2f - 1f;
 
             trauma = Mathf.Max(0f, trauma - traumaDecay * Time.deltaTime);
-            float shake = trauma * trauma;
+            // M9 accessibility: "Reduce motion" keeps a quarter of the idle sway and a fifth of the shake.
+            bool calm = GameSettingsService.Current.ReduceMotion;
+            float shake = trauma * trauma * (calm ? 0.2f : 1f);
+            float sway = calm ? 0.25f : 1f;
             float fast = Time.time * 25f;
             float sx = (Mathf.PerlinNoise(seed + 30f, fast) * 2f - 1f) * shake * maxShakeAngle;
             float sy = (Mathf.PerlinNoise(seed + 40f, fast) * 2f - 1f) * shake * maxShakeAngle;
 
-            transform.localPosition = basePosition + new Vector3(nx, ny * 0.5f, 0f) * positionAmplitude;
+            transform.localPosition = basePosition + new Vector3(nx, ny * 0.5f, 0f) * (positionAmplitude * sway);
             transform.localRotation = baseRotation * Quaternion.Euler(
-                ny * rotationAmplitude * 0.5f + sx,
-                nx * rotationAmplitude * 0.5f + sy,
-                nr * rotationAmplitude);
+                ny * rotationAmplitude * sway * 0.5f + sx,
+                nx * rotationAmplitude * sway * 0.5f + sy,
+                nr * rotationAmplitude * sway);
         }
     }
 }

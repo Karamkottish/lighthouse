@@ -15,6 +15,10 @@ namespace Lighthouse.Core
         public const string TurnKey = "lh.settings.turn";            // 50–200 (% of the default beam turn speed)
         public const string InvertScrollKey = "lh.settings.invertScroll";
         public const string TouchKey = "lh.settings.touch";          // 0 = auto, 1 = always, 2 = never
+        public const string AmbienceKey = "lh.settings.ambience";    // M9: 0–100 (slider %, same dB curve as Volume)
+        public const string CaptionsKey = "lh.settings.captions";    // M9: show [Thunder] etc. for important sounds
+        public const string ReduceMotionKey = "lh.settings.reduceMotion"; // M9: no camera shake / pulsing
+        public const string TextScaleKey = "lh.settings.textScale";  // M9: 100, 115 or 130 (% text and UI size)
 
         public const float MinTurn = 0.5f, MaxTurn = 2f;
         /// <summary>The volume slider spans this many decibels (formula 5).</summary>
@@ -27,6 +31,12 @@ namespace Lighthouse.Core
         public float TurnSpeed = 1f;
         public bool InvertScroll;
         public TouchControlsMode TouchControls = TouchControlsMode.Auto;
+        /// <summary>M9: slider position for sea, rain, wind and the night pad (multiplied with the master Volume).</summary>
+        public float Ambience01 = 0.7f;
+        public bool Captions;
+        public bool ReduceMotion;
+        /// <summary>M9: 1.0, 1.15 or 1.3: scales the whole UI (ResponsiveLayout).</summary>
+        public float TextScale = 1f;
 
         public enum TouchControlsMode { Auto = 0, Always = 1, Never = 2 }
 
@@ -39,6 +49,10 @@ namespace Lighthouse.Core
                 TurnSpeed = Math.Clamp(store.GetInt(TurnKey, 100) / 100f, MinTurn, MaxTurn),
                 InvertScroll = store.GetInt(InvertScrollKey, 0) != 0,
                 TouchControls = (TouchControlsMode)Math.Clamp(store.GetInt(TouchKey, 0), 0, 2),
+                Ambience01 = Math.Clamp(store.GetInt(AmbienceKey, 70), 0, 100) / 100f,
+                Captions = store.GetInt(CaptionsKey, 0) != 0,
+                ReduceMotion = store.GetInt(ReduceMotionKey, 0) != 0,
+                TextScale = Math.Clamp(store.GetInt(TextScaleKey, 100), 100, 130) / 100f,
             };
         }
 
@@ -49,6 +63,10 @@ namespace Lighthouse.Core
             store.SetInt(TurnKey, (int)Math.Round(TurnSpeed * 100f));
             store.SetInt(InvertScrollKey, InvertScroll ? 1 : 0);
             store.SetInt(TouchKey, (int)TouchControls);
+            store.SetInt(AmbienceKey, (int)Math.Round(Ambience01 * 100f));
+            store.SetInt(CaptionsKey, Captions ? 1 : 0);
+            store.SetInt(ReduceMotionKey, ReduceMotion ? 1 : 0);
+            store.SetInt(TextScaleKey, (int)Math.Round(TextScale * 100f));
             store.Save();
         }
 

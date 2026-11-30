@@ -119,7 +119,7 @@ crest and shore foam; see [ocean-and-daylight.md](ocean-and-daylight.md).
 | Buoy blink and bob | emission + sine | M3 |
 | Lit rocks get a brief "noticed" glint for captains | small emissive flash | M4 |
 | Panic ring pulse above ships (speed ∝ panic) | sprite billboard ring | M5 |
-| "Saved" sparkle and floating +100 at the harbor | particles + UI | M6 |
+| "Saved" sparkle and floating +$ at the harbor; pills pop; toasts slide in | `JuiceDirector` particles + UI transitions | M9 ✅ |
 | Animated water: waves, fresnel, foam | hand-written `Lighthouse/Ocean` (Gerstner) | M2½ ✅ (rougher each storm night, M7) |
 | Lightning: fractal bolt, sky + moon flash, delayed thunder shake | `LightningBoltView` + `TimeOfDay.SetFlash` + `CameraSway.AddTrauma` | M7 ✅ |
 | Rain slants with the wind; mist drifts in the beam | particle velocity + global `_StormWind` | M7 ✅ |

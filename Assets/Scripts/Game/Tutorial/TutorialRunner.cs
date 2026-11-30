@@ -269,7 +269,7 @@ namespace Lighthouse.Game
             }
 
             Rect origin = root.worldBound;    // this document may be offset (safe area), so work relative to it
-            float pulse = 1f + 0.08f * Mathf.Sin(Time.unscaledTime * 6f);
+            float pulse = GameSettingsService.Current.ReduceMotion ? 1f : 1f + 0.08f * Mathf.Sin(Time.unscaledTime * 6f);
             ring.style.scale = new Scale(new Vector3(pulse, pulse, 1f));
 
             if (step.Target == "ship")

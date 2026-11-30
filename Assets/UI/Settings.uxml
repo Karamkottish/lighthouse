@@ -5,6 +5,8 @@
     <Style src="Responsive.uss" />
     <ui:VisualElement name="settings-root" class="layer" picking-mode="Ignore">
         <ui:Button name="menu-button" class="menu-button" text="MENU" />
+        <!-- M9 accessibility: sound captions ("[Thunder rolls]"), shown for a few seconds when Captions is on. -->
+        <ui:Label name="caption" class="caption hidden" picking-mode="Ignore" text="" />
         <ui:Label name="rotate-hint" class="rotate-hint" text="Tip: turn your phone sideways for a wider view of the bay. (Tap to hide.)" />
 
         <ui:VisualElement name="settings" class="settings-backdrop hidden">
@@ -22,11 +24,23 @@
                     <ui:Label class="settings-section" text="SOUND" />
                     <ui:Slider name="volume" low-value="0" high-value="1" value="0.8" class="settings-slider" />
                     <ui:Label name="volume-note" class="settings-note" text="" />
+                    <ui:Label class="settings-subsection" text="Ambience (sea, rain, wind, night music)" />
+                    <ui:Slider name="ambience" low-value="0" high-value="1" value="0.7" class="settings-slider" />
+                    <ui:Toggle name="captions" class="settings-toggle" label="Captions for important sounds ([Thunder], [Ship's horn]…)" />
 
                     <ui:Label class="settings-section" text="BEAM" />
                     <ui:Slider name="turn" low-value="0.5" high-value="2" value="1" class="settings-slider" />
                     <ui:Label name="turn-note" class="settings-note" text="" />
                     <ui:Toggle name="invert-scroll" class="settings-toggle" label="Invert scroll wheel" />
+
+                    <ui:Label class="settings-section" text="ACCESSIBILITY" />
+                    <ui:Label class="settings-subsection" text="Text and button size" />
+                    <ui:VisualElement class="seg-row">
+                        <ui:Button name="text-100" class="seg" text="100%" />
+                        <ui:Button name="text-115" class="seg" text="115%" />
+                        <ui:Button name="text-130" class="seg" text="130%" />
+                    </ui:VisualElement>
+                    <ui:Toggle name="reduce-motion" class="settings-toggle" label="Reduce motion and flashing (no camera shake, softer lightning)" />
 
                     <ui:Label class="settings-section" text="TOUCH CONTROLS (FOCUS SLIDER)" />
                     <ui:VisualElement class="seg-row">

@@ -18,6 +18,15 @@
     color: rgb(232, 238, 247); font-size: 14px; white-space: normal; -unity-text-align: middle-center;
 }
 
+/* M9 captions: bottom-centre, above the toasts, never blocks the pointer. */
+.caption {
+    position: absolute; left: 25%; right: 25%; bottom: 120px;
+    padding: 6px 12px; border-radius: 8px;
+    background-color: rgba(4, 8, 14, 0.85);
+    color: rgb(255, 255, 255); font-size: 18px; -unity-font-style: italic; -unity-text-align: middle-center; white-space: normal;
+}
+.bp-sm .caption { left: 8px; right: 8px; bottom: 200px; font-size: 15px; }
+
 .settings-backdrop {
     position: absolute; left: 0; top: 0; right: 0; bottom: 0;
     background-color: rgba(4, 8, 14, 0.6);
@@ -28,6 +37,7 @@
 .settings-scroll { flex-shrink: 1; }
 .settings-section { font-size: 13px; letter-spacing: 3px; -unity-font-style: bold; color: rgb(143, 160, 184); margin: 14px 0 6px 0; }
 .settings-note { font-size: 14px; color: rgb(190, 202, 218); white-space: normal; margin-top: 2px; }
+.settings-subsection { font-size: 14px; color: rgb(190, 202, 218); margin-top: 10px; }
 .settings-help { font-size: 14px; color: rgb(190, 202, 218); white-space: normal; }
 .settings-reset { margin-top: 16px; }
 .settings-resume { flex-grow: 0; margin: 14px 0 0 0; }

@@ -33,6 +33,7 @@ namespace Lighthouse.Game
         VisualElement bulletin;
         float toastUntil;
         int shownMoney;
+        int lastMoney = int.MinValue;
 
         /// <summary>Raised when the player opens a ship's papers (the tutorial listens).</summary>
         public event System.Action<ShipIdentity> DossierOpened;
@@ -131,7 +132,7 @@ namespace Lighthouse.Game
             UpdateDossierTimer();
             if (toastUntil > 0f && Time.unscaledTime > toastUntil)
             {
-                toast.AddToClassList("hidden");
+                UiAnim.Hide(toast);
                 toastUntil = 0f;
             }
         }
@@ -217,6 +218,11 @@ namespace Lighthouse.Game
         void UpdateHud()
         {
             int money = director.Ledger.Money;
+            if (money != lastMoney)
+            {
+                if (lastMoney != int.MinValue) UiAnim.Pop(moneyLabel);   // M9 juice
+                lastMoney = money;
+            }
             // Count the displayed money towards the real value: a small "ticking" animation.
             shownMoney = (int)Mathf.MoveTowards(shownMoney, money, Mathf.Max(4f, Mathf.Abs(money - shownMoney) * 6f * Time.unscaledDeltaTime));
             moneyLabel.text = $"${shownMoney:N0}";
@@ -405,7 +411,7 @@ namespace Lighthouse.Game
             toast.text = text;
             toast.EnableInClassList("toast--good", good);
             toast.EnableInClassList("toast--bad", !good);
-            toast.RemoveFromClassList("hidden");
+            UiAnim.ShowSliding(toast);
             toastUntil = Time.unscaledTime + seconds;
         }
     }
